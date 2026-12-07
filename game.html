@@ -11,13 +11,73 @@
     .story-page h1 { margin-bottom: 1rem; color: #f5f2e9; }
     #stats { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
     .stat { padding: .45rem .7rem; border: 1px solid #3a3d45; border-radius: 999px; background: #15171c; color: #e7c77f; }
-    #scene { min-height: 220px; padding: 1.5rem; border: 1px solid #292c33; border-left: 4px solid #d5aa55; border-radius: 12px; background: #15171c; box-shadow: 0 12px 30px rgb(0 0 0 / 24%); }
+    #scene { position: relative; min-height: 360px; overflow: hidden; padding: 1.5rem; border: 1px solid #292c33; border-left: 4px solid #d5aa55; border-radius: 12px; background: #15171c; box-shadow: 0 12px 30px rgb(0 0 0 / 24%); }
+    #setting { position: relative; height: 210px; margin: -1.5rem -1.5rem 1.25rem; overflow: hidden; background: #1a2329; isolation: isolate; }
+    #setting::before, #setting::after { content: ""; position: absolute; z-index: -1; }
+    #setting-bedroom { background: linear-gradient(#18233b 0 68%, #30263b 68%); }
+    #setting-bedroom::before { width: 70px; height: 70px; right: 12%; bottom: 38px; border: 8px solid #e7c77f; border-radius: 50%; box-shadow: 0 0 26px #e7c77f88; }
+    #setting-bedroom::after { width: 100%; height: 42px; bottom: 0; background: repeating-linear-gradient(90deg, #5b4154 0 110px, #3b2e43 110px 220px); }
+    #setting-street { background: linear-gradient(#73889a 0 58%, #3e4a52 58%); }
+    #setting-street::before { width: 100%; height: 42%; bottom: 0; background: repeating-linear-gradient(90deg, #242a2e 0 48px, #d5aa55 48px 52px); clip-path: polygon(22% 100%, 78% 100%, 62% 0, 38% 0); }
+    #setting-street::after { width: 70%; height: 70px; left: 15%; bottom: 38px; border-radius: 8px 8px 0 0; background: repeating-linear-gradient(90deg, #59677a 0 70px, #8799aa 70px 76px); opacity: .75; }
+    #setting-subway { background: linear-gradient(180deg, #303a42 0 78%, #17191c 78%); }
+    #setting-subway::before { width: 110%; height: 18px; left: -5%; bottom: 38px; background: repeating-linear-gradient(90deg, #e7c77f 0 20px, transparent 20px 45px); animation: tracks 1.2s linear infinite; }
+    #setting-subway::after { width: 130px; height: 90px; left: 10%; top: 42px; border: 8px solid #7c8e98; border-bottom: 16px solid #7c8e98; border-radius: 12px; box-shadow: 260px 0 0 -8px #303a42, 260px 0 0 0 #7c8e98; }
+    #setting-school { background: linear-gradient(90deg, #7f2f35 0 12%, #d7c6a1 12% 88%, #7f2f35 88%); }
+    #setting-school::before { width: 90px; height: 140px; left: 12%; bottom: 0; background: #28344a; border: 8px solid #c8ad72; border-bottom: 0; box-shadow: 210px 0 0 -8px #28344a, 210px 0 0 0 #c8ad72; }
+    #setting-school::after { width: 100%; height: 24px; bottom: 0; background: repeating-linear-gradient(90deg, #b09c73 0 45px, #806f50 45px 48px); }
+    #setting-library { background: linear-gradient(180deg, #41515c 0 20%, #7b5b3d 20%); }
+    #setting-library::before { width: 88%; height: 110px; left: 6%; bottom: 25px; border: 10px solid #4d3527; background: repeating-linear-gradient(90deg, #c66c55 0 22px, #d5aa55 22px 44px, #667d68 44px 66px); }
+    #setting-library::after { width: 150px; height: 25px; left: calc(50% - 75px); bottom: 12px; background: #d4bfa1; box-shadow: 0 8px 0 #5a3e2c; }
+    #setting-home { background: linear-gradient(#28344a 0 68%, #5b3b43 68%); }
+    #setting-home::before { width: 130px; height: 75px; left: calc(50% - 65px); bottom: 20px; border-radius: 12px 12px 4px 4px; background: #aeb9c6; box-shadow: 0 16px 0 #6f5a63; }
+    #setting-home::after { width: 58px; height: 58px; right: 10%; top: 28px; border-radius: 50%; background: #e7c77f; box-shadow: 0 0 30px #e7c77f88; }
+    #setting-fallback { background: linear-gradient(135deg, #26384a, #4d3740); }
+
+    #character-stage { position: absolute; left: 50%; bottom: 18px; width: 130px; height: 170px; transform: translateX(-50%); z-index: 3; }
+    .character { position: absolute; left: 35px; bottom: 0; width: 60px; height: 135px; }
+    .character .head { position: absolute; z-index: 2; left: 11px; top: 0; width: 38px; height: 44px; border: 3px solid #241815; border-radius: 48% 48% 44% 44%; background: #c98d65; animation: headBob 1.8s ease-in-out infinite; }
+    .character .hair { position: absolute; z-index: 3; left: 8px; top: -5px; width: 44px; height: 17px; border-radius: 20px 20px 8px 5px; background: #2b1b16; transform: rotate(-3deg); }
+    .character .body { position: absolute; left: 5px; top: 38px; width: 50px; height: 68px; border: 3px solid #201a19; border-radius: 18px 18px 8px 8px; background: #d5aa55; }
+    .character .arm { position: absolute; z-index: 4; top: 48px; width: 16px; height: 55px; border: 3px solid #241815; border-radius: 12px; background: #c98d65; transform-origin: top center; }
+    .character .arm.left { left: -5px; transform: rotate(8deg); }
+    .character .arm.right { right: -5px; transform: rotate(-8deg); }
+    .character .leg { position: absolute; top: 98px; width: 18px; height: 35px; border: 3px solid #201a19; background: #33445a; }
+    .character .leg.left { left: 10px; } .character .leg.right { right: 10px; }
+    .character.tired { animation: tired 3s ease-in-out infinite; }
+    .character.walking { animation: walking 1s ease-in-out infinite alternate; }
+    .character.walking .leg.left { animation: legLeft .5s ease-in-out infinite alternate; }
+    .character.walking .leg.right { animation: legRight .5s ease-in-out infinite alternate; }
+    .character.thinking .head { animation: thinking 2s ease-in-out infinite; }
+    .character.thinking .arm.right { animation: thinkingArm 2s ease-in-out infinite; }
+    .character.falling { animation: fallOver .9s ease-in-out both; }
+    .character.sleeping { animation: sleeping 2.4s ease-in-out infinite; }
+    .character.sleeping .head { transform: rotate(16deg); }
+    .character.running { animation: running .55s ease-in-out infinite alternate; }
+    .character.celebrating { animation: celebrate .8s ease-in-out infinite alternate; }
+    .character.celebrating .arm.left { animation: cheerLeft .8s ease-in-out infinite alternate; }
+    .character.celebrating .arm.right { animation: cheerRight .8s ease-in-out infinite alternate; }
+
     #scene-title { margin-top: 0; color: #e7c77f; }
     #scene-text { min-height: 48px; line-height: 1.6; }
     #choices { display: grid; gap: .75rem; margin-top: 1.25rem; }
     #choices button, #restart { width: 100%; min-height: 48px; padding: .75rem 1rem; border: 1px solid #d5aa55; border-radius: 8px; background: #e7c77f; color: #111; font: 700 1rem Arial, sans-serif; cursor: pointer; }
     #choices button:hover, #choices button:focus-visible, #restart:hover, #restart:focus-visible { background: #f2d999; outline: 2px solid #f2d999; outline-offset: 3px; }
     .story-page .back-link { margin-top: 1.5rem; }
+
+    @keyframes tracks { to { transform: translateX(45px); } }
+    @keyframes headBob { 50% { transform: translateY(3px); } }
+    @keyframes tired { 50% { transform: translateY(5px) rotate(2deg); } }
+    @keyframes walking { from { transform: translateX(-14px) rotate(-3deg); } to { transform: translateX(14px) rotate(3deg); } }
+    @keyframes legLeft { to { transform: rotate(18deg); } } @keyframes legRight { to { transform: rotate(-18deg); } }
+    @keyframes thinking { 50% { transform: rotate(10deg) translateY(-3px); } }
+    @keyframes thinkingArm { 50% { transform: rotate(-55deg) translateY(-20px); } }
+    @keyframes fallOver { 70% { transform: rotate(75deg) translateY(15px); } 100% { transform: rotate(82deg) translateY(20px); } }
+    @keyframes sleeping { 50% { transform: translateY(8px) rotate(4deg); } }
+    @keyframes running { to { transform: translateX(12px) translateY(-4px) rotate(3deg); } }
+    @keyframes celebrate { to { transform: translateY(-12px) rotate(4deg); } }
+    @keyframes cheerLeft { to { transform: rotate(145deg); } } @keyframes cheerRight { to { transform: rotate(-145deg); } }
+    @media (prefers-reduced-motion: reduce) { .character, .character *, #setting::before { animation: none !important; } }
   </style>
 </head>
 <body class="story-page">
@@ -30,6 +90,11 @@
     </div>
 
     <section id="scene" aria-live="polite">
+      <div id="setting" role="img" aria-label="Scene setting">
+        <div id="character-stage" aria-hidden="true">
+          <div class="character tired"><div class="head"><div class="hair"></div></div><div class="body"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div></div>
+        </div>
+      </div>
       <h2 id="scene-title"></h2>
       <p id="scene-text"></p>
       <div id="choices"></div>
@@ -44,161 +109,35 @@
     const text = document.getElementById("scene-text");
     const choices = document.getElementById("choices");
     const restart = document.getElementById("restart");
+    const setting = document.getElementById("setting");
+    const character = document.querySelector(".character");
 
     let stats = { energy: 70, stress: 20, money: 10 };
 
     const scenes = {
-      wake: {
-        title: "7:00 AM — Wake Up",
-        text: "Your alarm rings. You are tired and only have time for one quick decision.",
-        options: [
-          ["Sleep for 20 more minutes", "late", { energy: 10, stress: 15 }],
-          ["Get up and get ready", "ready", { energy: -5, stress: 0 }],
-          ["Stay home in pajamas", "stayHome", { energy: 10, stress: -10 }]
-        ]
-      },
-      stayHome: {
-        title: "Staying Home",
-        text: "Your parents are getting suspicious. You could play games or face the consequences and return to the school routine.",
-        options: [
-          ["Play video games", "gaming", { stress: 5 }],
-          ["Tell them you need to go to office hours", "ready", { stress: 10 }]
-        ]
-      },
-      gaming: {
-        title: "A Whole Day of Gaming",
-        text: "Time disappears. You enjoy the day, but you remember the exam is waiting for you tomorrow.",
-        options: [["Go to office hours", "ready", { stress: 20 }]]
-      },
-      late: {
-        title: "Running Late",
-        text: "You oversleep. You rush out of bed, grabbing a snack and throwing on your clothes.",
-        options: [["Rush to the train", "trainFare", { energy: -5, stress: 15 }]]
-      },
-      ready: {
-        title: "Getting Ready",
-        text: "You have a few minutes left. Choose how to prepare for the day.",
-        options: [
-          ["Eat breakfast and get organized", "trainFare", { energy: 10, stress: -5 }],
-          ["Hurry out without breakfast", "trainFare", { energy: -10, stress: 5 }],
-          ["Calm down with some music", "trainFare", { energy: 5, stress: -10 }]
-        ]
-      },
-      trainFare: {
-        title: "The Subway Entrance",
-        text: "At the turnstile, you remember your fare. What do you do?",
-        options: [
-          ["Pay for yourself", "train", { money: -3, stress: -5 }],
-          ["Pay for yourself and someone else", "train", { money: -5, stress: -10 }],
-          ["Jump the turnstile — one person", "fareCaught", { stress: 15 }],
-          ["Open the door for others", "fareCrowd", { stress: 10 }]
-        ]
-      },
-      fareCaught: {
-        title: "A Police Officer Notices",
-        text: "The officer stops you and gives you a warning. You are late and shaken, so you continue to the train.",
-        options: [["Continue to the train", "train", { stress: 15 }]]
-      },
-      fareCrowd: {
-        title: "The Open Emergency Door",
-        text: "Several people rush through. An officer catches you holding the door.",
-        options: [["Accept the warning and keep going", "train", { stress: 20 }]]
-      },
-      train: {
-        title: "On the Train",
-        text: "The train shakes. You look tired and frustrated, but you still have options.",
-        options: [
-          ["Dance for spare change", "school", { money: 4, energy: -10, stress: 5 }],
-          ["Sleep and risk missing the stop", "missedStop", { energy: 20, stress: 15 }],
-          ["Do not hold on", "fall", { energy: -10, stress: 25 }],
-          ["Sit quietly until 68th Street", "school", { stress: -5 }]
-        ]
-      },
-      missedStop: {
-        title: "You Missed the Stop",
-        text: "You wake up at a different station. You jump off and take the next train back.",
-        options: [["Ride back to 68th Street", "school", { money: -3, energy: -10, stress: 20 }]]
-      },
-      fall: {
-        title: "A Sudden Stop",
-        text: "The train brakes hard. You lose your balance and fall onto the floor, embarrassing yourself.",
-        options: [["Get up and continue", "school", { stress: 15 }]]
-      },
-      school: {
-        title: "68th Street — Hunter College",
-        text: "You arrive stressed and tired. You go through the turnstile and head to class.",
-        options: [["Enter the classroom", "test", { stress: 5 }]]
-      },
-      test: {
-        title: "Exam Time",
-        text: "The clock ticks while the exam sits in front of you. You cannot stop looking at the time.",
-        options: [
-          ["Study the problem and answer honestly", "passed", { stress: 10 }],
-          ["Try to cheat", "caught", { stress: 30 }],
-          ["Put your head down and sleep", "failed", { energy: 15, stress: 15 }],
-          ["Pull the fire alarm", "alarm", { stress: 30 }]
-        ]
-      },
-      passed: {
-        title: "Exam Passed",
-        text: "You finish with a shaky answer, but it is correct. The teacher marks it as a pass.",
-        options: [["Leave class", "afterClass", { stress: -15 }]]
-      },
-      caught: {
-        title: "Caught Cheating",
-        text: "The teacher catches you immediately and sends you to the office. The exam becomes an automatic retake.",
-        options: [["Leave class", "afterClass", { stress: 20 }]]
-      },
-      failed: {
-        title: "Exam Failed",
-        text: "You wake up when the test is already over. The teacher tells you that you will need to retake it.",
-        options: [["Leave class", "afterClass", { stress: 20 }]]
-      },
-      alarm: {
-        title: "Fire Alarm",
-        text: "The alarm rings. You run outside, and the exam is canceled and rescheduled.",
-        options: [["Leave the building", "afterClass", { stress: 25 }]]
-      },
-      afterClass: {
-        title: "After Class",
-        text: "The day is almost over. What do you do before going home?",
-        options: [
-          ["Study in the library", "library", { stress: -5, energy: -10 }],
-          ["Go home", "trainHome", { stress: -10 }],
-          ["Yell silly words, then run home", "trainHome", { stress: 15 }]
-        ]
-      },
-      library: {
-        title: "The Library",
-        text: "You find a quiet desk and review for the next exam. You feel more prepared.",
-        options: [["Take the train home", "trainHome", { stress: -10, energy: -5 }]]
-      },
-      trainHome: {
-        title: "Going Home",
-        text: "You reach the subway turnstile again. The ride home is close.",
-        options: [
-          ["Pay your fare", "home", { money: -3, stress: -5 }],
-          ["Jump the turnstile", "ticket", { stress: 20 }]
-        ]
-      },
-      ticket: {
-        title: "Stopped at the Turnstile",
-        text: "A police officer catches you, gives you a ticket, and escorts you outside. It was an expensive mistake.",
-        options: [["Return home", "home", { money: -20, stress: 25 }]]
-      },
-      home: {
-        title: "Home at Last",
-        text: "After a long day, you collapse onto your bed. You can sleep now or stay awake and study more.",
-        options: [
-          ["Sleep", "repeat", { energy: 30, stress: -20 }],
-          ["Study late", "repeat", { energy: -20, stress: 10 }]
-        ]
-      },
-      repeat: {
-        title: "The Next Morning",
-        text: "You wake up to a familiar alarm. It is time to begin again.",
-        options: [["Wake up for another day", "wake", { energy: 0, stress: 0 }]]
-      }
+      wake: { title: "7:00 AM — Wake Up", setting: "setting-bedroom", animation: "tired", text: "Your alarm rings. You are tired and only have time for one quick decision.", options: [["Sleep for 20 more minutes", "late", { energy: 10, stress: 15 }], ["Get up and get ready", "ready", { energy: -5 }], ["Stay home in pajamas", "stayHome", { energy: 10, stress: -10 }]] },
+      stayHome: { title: "Staying Home", setting: "setting-bedroom", animation: "sleeping", text: "Your parents are getting suspicious. You could play games or face the consequences and return to the school routine.", options: [["Play video games", "gaming", { stress: 5 }], ["Tell them you need to go to office hours", "ready", { stress: 10 }]] },
+      gaming: { title: "A Whole Day of Gaming", setting: "setting-bedroom", animation: "celebrating", text: "Time disappears. You enjoy the day, but you remember the exam is waiting for you tomorrow.", options: [["Go to office hours", "ready", { stress: 20 }]] },
+      late: { title: "Running Late", setting: "setting-home", animation: "running", text: "You oversleep. You rush out of bed, grabbing a snack and throwing on your clothes.", options: [["Rush to the train", "trainFare", { energy: -5, stress: 15 }]] },
+      ready: { title: "Getting Ready", setting: "setting-bedroom", animation: "walking", text: "You have a few minutes left. Choose how to prepare for the day.", options: [["Eat breakfast and get organized", "trainFare", { energy: 10, stress: -5 }], ["Hurry out without breakfast", "trainFare", { energy: -10, stress: 5 }], ["Calm down with some music", "trainFare", { energy: 5, stress: -10 }]] },
+      trainFare: { title: "The Subway Entrance", setting: "setting-subway", animation: "walking", text: "At the turnstile, you remember your fare. What do you do?", options: [["Pay for yourself", "train", { money: -3, stress: -5 }], ["Pay for yourself and someone else", "train", { money: -5, stress: -10 }], ["Jump the turnstile — one person", "fareCaught", { stress: 15 }], ["Open the door for others", "fareCrowd", { stress: 10 }]] },
+      fareCaught: { title: "A Police Officer Notices", setting: "setting-subway", animation: "tired", text: "The officer stops you and gives you a warning. You are late and shaken, so you continue to the train.", options: [["Continue to the train", "train", { stress: 15 }]] },
+      fareCrowd: { title: "The Open Emergency Door", setting: "setting-subway", animation: "running", text: "Several people rush through. An officer catches you holding the door.", options: [["Accept the warning and keep going", "train", { stress: 20 }]] },
+      train: { title: "On the Train", setting: "setting-subway", animation: "walking", text: "The train shakes. You look tired and frustrated, but you still have options.", options: [["Dance for spare change", "school", { money: 4, energy: -10, stress: 5 }], ["Sleep and risk missing the stop", "missedStop", { energy: 20, stress: 15 }], ["Do not hold on", "fall", { energy: -10, stress: 25 }], ["Sit quietly until 68th Street", "school", { stress: -5 }]] },
+      missedStop: { title: "You Missed the Stop", setting: "setting-subway", animation: "tired", text: "You wake up at a different station. You jump off and take the next train back.", options: [["Ride back to 68th Street", "school", { money: -3, energy: -10, stress: 20 }]] },
+      fall: { title: "A Sudden Stop", setting: "setting-subway", animation: "falling", text: "The train brakes hard. You lose your balance and fall onto the floor, embarrassing yourself.", options: [["Get up and continue", "school", { stress: 15 }]] },
+      school: { title: "68th Street — Hunter College", setting: "setting-school", animation: "walking", text: "You arrive stressed and tired. You go through the turnstile and head to class.", options: [["Enter the classroom", "test", { stress: 5 }]] },
+      test: { title: "Exam Time", setting: "setting-school", animation: "thinking", text: "The clock ticks while the exam sits in front of you. You cannot stop looking at the time.", options: [["Study the problem and answer honestly", "passed", { stress: 10 }], ["Try to cheat", "caught", { stress: 30 }], ["Put your head down and sleep", "failed", { energy: 15, stress: 15 }], ["Pull the fire alarm", "alarm", { stress: 30 }]] },
+      passed: { title: "Exam Passed", setting: "setting-school", animation: "celebrating", text: "You finish with a shaky answer, but it is correct. The teacher marks it as a pass.", options: [["Leave class", "afterClass", { stress: -15 }]] },
+      caught: { title: "Caught Cheating", setting: "setting-school", animation: "tired", text: "The teacher catches you immediately and sends you to the office. The exam becomes an automatic retake.", options: [["Leave class", "afterClass", { stress: 20 }]] },
+      failed: { title: "Exam Failed", setting: "setting-school", animation: "sleeping", text: "You wake up when the test is already over. The teacher tells you that you will need to retake it.", options: [["Leave class", "afterClass", { stress: 20 }]] },
+      alarm: { title: "Fire Alarm", setting: "setting-street", animation: "running", text: "The alarm rings. You run outside, and the exam is canceled and rescheduled.", options: [["Leave the building", "afterClass", { stress: 25 }]] },
+      afterClass: { title: "After Class", setting: "setting-school", animation: "thinking", text: "The day is almost over. What do you do before going home?", options: [["Study in the library", "library", { stress: -5, energy: -10 }], ["Go home", "trainHome", { stress: -10 }], ["Yell silly words, then run home", "trainHome", { stress: 15 }]] },
+      library: { title: "The Library", setting: "setting-library", animation: "thinking", text: "You find a quiet desk and review for the next exam. You feel more prepared.", options: [["Take the train home", "trainHome", { stress: -10, energy: -5 }]] },
+      trainHome: { title: "Going Home", setting: "setting-subway", animation: "tired", text: "You reach the subway turnstile again. The ride home is close.", options: [["Pay your fare", "home", { money: -3, stress: -5 }], ["Jump the turnstile", "ticket", { stress: 20 }]] },
+      ticket: { title: "Stopped at the Turnstile", setting: "setting-subway", animation: "tired", text: "A police officer catches you, gives you a ticket, and escorts you outside. It was an expensive mistake.", options: [["Return home", "home", { money: -20, stress: 25 }]] },
+      home: { title: "Home at Last", setting: "setting-home", animation: "sleeping", text: "After a long day, you collapse onto your bed. You can sleep now or stay awake and study more.", options: [["Sleep", "repeat", { energy: 30, stress: -20 }], ["Study late", "repeat", { energy: -20, stress: 10 }]] },
+      repeat: { title: "The Next Morning", setting: "setting-bedroom", animation: "tired", text: "You wake up to a familiar alarm. It is time to begin again.", options: [["Wake up for another day", "wake", { }]] }
     };
 
     function clampStats() {
@@ -214,6 +153,9 @@
       const scene = scenes[id];
       title.textContent = scene.title;
       text.textContent = scene.text;
+      setting.id = scene.setting || "setting-fallback";
+      setting.setAttribute("aria-label", scene.title);
+      character.className = `character ${scene.animation || "tired"}`;
       choices.replaceChildren();
 
       scene.options.forEach(([label, next, changes]) => {
@@ -221,14 +163,8 @@
         button.type = "button";
         button.textContent = label;
         button.addEventListener("click", () => {
-          Object.entries(changes || {}).forEach(([stat, amount]) => {
-            stats[stat] += amount;
-          });
+          Object.entries(changes || {}).forEach(([stat, amount]) => { stats[stat] += amount; });
           clampStats();
-
-          if (next === "wake" && id === "repeat") {
-            restart.hidden = false;
-          }
           showScene(next);
         });
         choices.appendChild(button);
@@ -236,12 +172,7 @@
 
       if (id === "repeat") {
         restart.hidden = false;
-        restart.onclick = () => {
-          stats = { energy: 70, stress: 20, money: 10 };
-          clampStats();
-          restart.hidden = true;
-          showScene("wake");
-        };
+        restart.onclick = () => { stats = { energy: 70, stress: 20, money: 10 }; clampStats(); restart.hidden = true; showScene("wake"); };
       } else {
         restart.hidden = true;
       }
