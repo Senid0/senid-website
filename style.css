@@ -36,3 +36,82 @@ a,
 a:visited {
   color: #ff0;
 }
+
+/* A softer black-and-gold palette for the assignments gallery. */
+body.assignments-page {
+  min-height: 100vh;
+  background: #090a0d;
+  color: #f2f0e9;
+}
+
+.assignments-page main {
+  max-width: 960px;
+  padding: 3.5rem 1.25rem 5rem;
+}
+
+.assignments-page h1 {
+  margin: 0 0 2.5rem;
+  color: #f5f2e9;
+  font-size: clamp(2.4rem, 6vw, 3.5rem);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.assignments-page section {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: #15171c;
+  border: 1px solid #292c33;
+  border-left: 4px solid #d5aa55;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 24%);
+}
+
+.assignments-page h2 {
+  margin: 0;
+  color: #e7c77f;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  line-height: 1.4;
+}
+
+.assignments-page img {
+  width: 100%;
+  max-height: 720px;
+  object-fit: contain;
+  background: #0c0d10;
+  border: 1px solid #343841;
+  border-radius: 8px;
+}
+
+.assignments-page .image-fallback {
+  color: #c4c0b5;
+}
+
+.assignments-page a,
+.assignments-page a:visited {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.8rem 1.1rem;
+  color: #111;
+  background: #e7c77f;
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.assignments-page a:hover,
+.assignments-page a:focus-visible {
+  background: #f2d999;
+  outline: 2px solid #f2d999;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .assignments-page main {
+    padding: 2.25rem 1rem 3rem;
+  }
+
+  .assignments-page section {
+    padding: 1rem;
+  }
+}
