@@ -9,8 +9,6 @@
     body.story-page { min-height: 100vh; background: #090a0d; color: #f2f0e9; }
     .story-page main { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 4rem; text-align: center; }
     .story-page h1 { margin-bottom: 1rem; color: #f5f2e9; }
-    #stats { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
-    .stat { padding: .45rem .7rem; border: 1px solid #3a3d45; border-radius: 999px; background: #15171c; color: #e7c77f; }
     #scene { position: relative; min-height: 360px; overflow: hidden; padding: 1.5rem; border: 1px solid #292c33; border-left: 4px solid #d5aa55; border-radius: 12px; background: #15171c; box-shadow: 0 12px 30px rgb(0 0 0 / 24%); }
     #setting { position: relative; height: 210px; margin: -1.5rem -1.5rem 1.25rem; overflow: hidden; background: #1a2329; isolation: isolate; }
     #setting::before, #setting::after { content: ""; position: absolute; z-index: -1; }
@@ -34,29 +32,15 @@
     #setting-home::after { width: 58px; height: 58px; right: 10%; top: 28px; border-radius: 50%; background: #e7c77f; box-shadow: 0 0 30px #e7c77f88; }
     #setting-fallback { background: linear-gradient(135deg, #26384a, #4d3740); }
 
-    #character-stage { position: absolute; left: 50%; bottom: 18px; width: 130px; height: 170px; transform: translateX(-50%); z-index: 3; }
-    .character { position: absolute; left: 35px; bottom: 0; width: 60px; height: 135px; }
-    .character .head { position: absolute; z-index: 2; left: 11px; top: 0; width: 38px; height: 44px; border: 3px solid #241815; border-radius: 48% 48% 44% 44%; background: #c98d65; animation: headBob 1.8s ease-in-out infinite; }
-    .character .hair { position: absolute; z-index: 3; left: 8px; top: -5px; width: 44px; height: 17px; border-radius: 20px 20px 8px 5px; background: #2b1b16; transform: rotate(-3deg); }
-    .character .body { position: absolute; left: 5px; top: 38px; width: 50px; height: 68px; border: 3px solid #201a19; border-radius: 18px 18px 8px 8px; background: #d5aa55; }
-    .character .arm { position: absolute; z-index: 4; top: 48px; width: 16px; height: 55px; border: 3px solid #241815; border-radius: 12px; background: #c98d65; transform-origin: top center; }
-    .character .arm.left { left: -5px; transform: rotate(8deg); }
-    .character .arm.right { right: -5px; transform: rotate(-8deg); }
-    .character .leg { position: absolute; top: 98px; width: 18px; height: 35px; border: 3px solid #201a19; background: #33445a; }
-    .character .leg.left { left: 10px; } .character .leg.right { right: 10px; }
-    .character.tired { animation: tired 3s ease-in-out infinite; }
-    .character.walking { animation: walking 1s ease-in-out infinite alternate; }
-    .character.walking .leg.left { animation: legLeft .5s ease-in-out infinite alternate; }
-    .character.walking .leg.right { animation: legRight .5s ease-in-out infinite alternate; }
-    .character.thinking .head { animation: thinking 2s ease-in-out infinite; }
-    .character.thinking .arm.right { animation: thinkingArm 2s ease-in-out infinite; }
-    .character.falling { animation: fallOver .9s ease-in-out both; }
-    .character.sleeping { animation: sleeping 2.4s ease-in-out infinite; }
-    .character.sleeping .head { transform: rotate(16deg); }
-    .character.running { animation: running .55s ease-in-out infinite alternate; }
-    .character.celebrating { animation: celebrate .8s ease-in-out infinite alternate; }
-    .character.celebrating .arm.left { animation: cheerLeft .8s ease-in-out infinite alternate; }
-    .character.celebrating .arm.right { animation: cheerRight .8s ease-in-out infinite alternate; }
+    #character-stage { position: absolute; left: 50%; bottom: 8px; width: 150px; height: 178px; transform: translateX(-50%); z-index: 3; pointer-events: none; }
+    #character-image { display: block; width: 150px; height: 178px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 8px 6px rgb(0 0 0 / 35%)); transform-origin: center bottom; }
+    #character-image.tired { animation: tired 3s ease-in-out infinite; }
+    #character-image.walking { animation: walking 1s ease-in-out infinite alternate; }
+    #character-image.thinking { animation: thinking 2s ease-in-out infinite; }
+    #character-image.falling { animation: fallOver .9s ease-in-out both; }
+    #character-image.sleeping { animation: sleeping 2.4s ease-in-out infinite; }
+    #character-image.running { animation: running .55s ease-in-out infinite alternate; }
+    #character-image.celebrating { animation: celebrate .8s ease-in-out infinite alternate; }
 
     #scene-title { margin-top: 0; color: #e7c77f; }
     #scene-text { min-height: 48px; line-height: 1.6; }
@@ -66,33 +50,24 @@
     .story-page .back-link { margin-top: 1.5rem; }
 
     @keyframes tracks { to { transform: translateX(45px); } }
-    @keyframes headBob { 50% { transform: translateY(3px); } }
     @keyframes tired { 50% { transform: translateY(5px) rotate(2deg); } }
     @keyframes walking { from { transform: translateX(-14px) rotate(-3deg); } to { transform: translateX(14px) rotate(3deg); } }
-    @keyframes legLeft { to { transform: rotate(18deg); } } @keyframes legRight { to { transform: rotate(-18deg); } }
-    @keyframes thinking { 50% { transform: rotate(10deg) translateY(-3px); } }
-    @keyframes thinkingArm { 50% { transform: rotate(-55deg) translateY(-20px); } }
-    @keyframes fallOver { 70% { transform: rotate(75deg) translateY(15px); } 100% { transform: rotate(82deg) translateY(20px); } }
+    @keyframes thinking { 50% { transform: rotate(6deg) translateY(-3px); } }
+    @keyframes fallOver { 70% { transform: rotate(65deg) translateY(15px); } 100% { transform: rotate(82deg) translateY(20px); } }
     @keyframes sleeping { 50% { transform: translateY(8px) rotate(4deg); } }
     @keyframes running { to { transform: translateX(12px) translateY(-4px) rotate(3deg); } }
     @keyframes celebrate { to { transform: translateY(-12px) rotate(4deg); } }
-    @keyframes cheerLeft { to { transform: rotate(145deg); } } @keyframes cheerRight { to { transform: rotate(-145deg); } }
-    @media (prefers-reduced-motion: reduce) { .character, .character *, #setting::before { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { #character-image, #character-image *, #setting::before { animation: none !important; } }
   </style>
 </head>
 <body class="story-page">
   <main>
     <h1>A Student's Long Day</h1>
-    <div id="stats" aria-label="Student stats">
-      <span class="stat">Energy: <b id="energy">70</b></span>
-      <span class="stat">Stress: <b id="stress">20</b></span>
-      <span class="stat">Money: <b id="money">10</b></span>
-    </div>
 
     <section id="scene" aria-live="polite">
       <div id="setting" role="img" aria-label="Scene setting">
         <div id="character-stage" aria-hidden="true">
-          <div class="character tired"><div class="head"><div class="hair"></div></div><div class="body"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div></div>
+          <img id="character-image" src="character.jpg" alt="">
         </div>
       </div>
       <h2 id="scene-title"></h2>
@@ -110,7 +85,7 @@
     const choices = document.getElementById("choices");
     const restart = document.getElementById("restart");
     const setting = document.getElementById("setting");
-    const character = document.querySelector(".character");
+    const character = document.getElementById("character-image");
 
     let stats = { energy: 70, stress: 20, money: 10 };
 
@@ -137,17 +112,8 @@
       trainHome: { title: "Going Home", setting: "setting-subway", animation: "tired", text: "You reach the subway turnstile again. The ride home is close.", options: [["Pay your fare", "home", { money: -3, stress: -5 }], ["Jump the turnstile", "ticket", { stress: 20 }]] },
       ticket: { title: "Stopped at the Turnstile", setting: "setting-subway", animation: "tired", text: "A police officer catches you, gives you a ticket, and escorts you outside. It was an expensive mistake.", options: [["Return home", "home", { money: -20, stress: 25 }]] },
       home: { title: "Home at Last", setting: "setting-home", animation: "sleeping", text: "After a long day, you collapse onto your bed. You can sleep now or stay awake and study more.", options: [["Sleep", "repeat", { energy: 30, stress: -20 }], ["Study late", "repeat", { energy: -20, stress: 10 }]] },
-      repeat: { title: "The Next Morning", setting: "setting-bedroom", animation: "tired", text: "You wake up to a familiar alarm. It is time to begin again.", options: [["Wake up for another day", "wake", { }]] }
+      repeat: { title: "The Next Morning", setting: "setting-bedroom", animation: "tired", text: "You wake up to a familiar alarm. It is time to begin again.", options: [["Wake up for another day", "wake", {}]] }
     };
-
-    function clampStats() {
-      stats.energy = Math.max(0, Math.min(100, stats.energy));
-      stats.stress = Math.max(0, Math.min(100, stats.stress));
-      stats.money = Math.max(-50, stats.money);
-      document.getElementById("energy").textContent = stats.energy;
-      document.getElementById("stress").textContent = stats.stress;
-      document.getElementById("money").textContent = stats.money;
-    }
 
     function showScene(id) {
       const scene = scenes[id];
@@ -155,7 +121,7 @@
       text.textContent = scene.text;
       setting.id = scene.setting || "setting-fallback";
       setting.setAttribute("aria-label", scene.title);
-      character.className = `character ${scene.animation || "tired"}`;
+      character.className = scene.animation || "tired";
       choices.replaceChildren();
 
       scene.options.forEach(([label, next, changes]) => {
@@ -164,7 +130,6 @@
         button.textContent = label;
         button.addEventListener("click", () => {
           Object.entries(changes || {}).forEach(([stat, amount]) => { stats[stat] += amount; });
-          clampStats();
           showScene(next);
         });
         choices.appendChild(button);
@@ -172,13 +137,12 @@
 
       if (id === "repeat") {
         restart.hidden = false;
-        restart.onclick = () => { stats = { energy: 70, stress: 20, money: 10 }; clampStats(); restart.hidden = true; showScene("wake"); };
+        restart.onclick = () => { stats = { energy: 70, stress: 20, money: 10 }; restart.hidden = true; showScene("wake"); };
       } else {
         restart.hidden = true;
       }
     }
 
-    clampStats();
     showScene("wake");
   </script>
 </body>
