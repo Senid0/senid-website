@@ -32,9 +32,38 @@ img {
   margin-top: 1rem;
 }
 
-a,
-a:visited {
+/* Creative-statement page links */
+.page-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.page-links a,
+.page-links a:visited {
+  display: inline-block;
+  min-width: 190px;
+  padding: 0.85rem 1.25rem;
+  border: 2px solid #ff0;
+  border-radius: 999px;
+  background: #ff0;
+  color: #111;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-links a:hover,
+.page-links a:focus-visible {
+  background: #111;
   color: #ff0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgb(255 255 0 / 25%);
+  outline: 3px solid #ff0;
+  outline-offset: 4px;
 }
 
 /* A softer black-and-gold palette for the assignments gallery. */
@@ -145,5 +174,9 @@ body.assignments-page {
 
   .assignments-page section {
     padding: 1rem;
+  }
+
+  .page-links a {
+    width: calc(100% - 2.5rem);
   }
 }
