@@ -66,6 +66,16 @@
       isolation: isolate;
     }
 
+    .scene-art {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
     .stage::before,
     .stage::after {
       position: absolute;
@@ -358,17 +368,7 @@
 
     <section id="stage" class="stage" data-place="bedroom" aria-label="Animated scene illustration">
       <div class="stage-wash" aria-hidden="true"></div>
-      <div class="window-shape" aria-hidden="true"></div>
-      <div class="placeholder-scene" aria-hidden="true">
-        <span id="background-placeholder" class="placeholder-label">Background placeholder: Bedroom</span>
-        <span>Temporary art</span>
-      </div>
-      <div class="character-placeholder" role="img" aria-label="Temporary student character placeholder">
-        <span class="character-head"></span>
-        <span class="character-body"></span>
-        <span class="character-leg left"></span>
-        <span class="character-leg right"></span>
-      </div>
+      <img id="scene-art" class="scene-art" src="./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i.jpg" alt="A student waking up in his bedroom">
     </section>
 
     <section class="dialogue-panel" aria-labelledby="scene-title">
@@ -395,6 +395,7 @@
       const scenes = [
         {
           title: "Waking Up", place: "bedroom", background: "Bedroom",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i.jpg",
           intro: state => state.homeIntent
             ? "The alarm rings again. He remembers deciding to stay in bed, but the morning is still his to shape. His phone says 7:10 a.m.; Hunter College is waiting across the city."
             : "A phone alarm buzzes on the nightstand. Sunlight slips through the blinds of his New York bedroom, and his first class at Hunter College is already on his mind.",
@@ -407,6 +408,7 @@
         },
         {
           title: "Getting Ready", place: "preparation", background: "Bedroom and apartment", 
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (1).jpg",
           intro: state => state.homeIntent
             ? "He is still in his room. His backpack is by the door, and he has one chance to turn the morning around."
             : "He gets dressed and checks the time. Outside, buses roll by and the city is already moving.",
@@ -419,6 +421,7 @@
         },
         {
           title: "Subway Turnstile", place: "turnstile", background: "68th Street subway entrance",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (2).jpg",
           intro: () => "At the subway entrance, commuters tap their cards and funnel through the turnstiles. The station is crowded, and a train is due soon.",
           speaker: "Narrator", line: "The platform is just downstairs.",
           choices: [
@@ -429,6 +432,7 @@
         },
         {
           title: "Subway Train", place: "train", background: "Subway car",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (3).jpg",
           intro: () => "The train rocks through the tunnel. A recorded voice calls out the stops while passengers keep to themselves.",
           speaker: "Narrator", line: "The ride is a few stops across Manhattan.",
           choices: [
@@ -439,6 +443,7 @@
         },
         {
           title: "Hunter College", place: "campus", background: "Hunter College near 68th Street",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (4).jpg",
           intro: state => state.late
             ? "He reaches Hunter College near the 68th Street campus after doubling back on the subway. Students are already heading into the building."
             : "Hunter College rises above the busy 68th Street neighborhood. He reaches campus as students cross Lexington Avenue and head inside.",
@@ -451,6 +456,7 @@
         },
         {
           title: "Classroom", place: "classroom", background: "Hunter College classroom",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (5).jpg",
           intro: state => state.late
             ? "He slips into the classroom late. The professor is teaching at the board, and other students have already opened their notebooks."
             : "He enters a Hunter College classroom. The professor is teaching at the board while students follow along, take notes, and whisper over their laptops.",
@@ -463,6 +469,7 @@
         },
         {
           title: "Exam", place: "exam", background: "Classroom during an exam",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (6).jpg",
           intro: () => "The professor hands out the exam and reminds everyone to work independently. The room goes quiet except for turning pages and pencils moving.",
           speaker: "Professor", line: "You have the full class period. Do your own work, and take your time.",
           choices: [
@@ -473,6 +480,7 @@
         },
         {
           title: "After Class", place: "evening", background: "Campus at the end of the day",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (7).jpg",
           intro: state => state.missedClass
             ? "The afternoon passes at home. No lecture or exam was attended, and the open notebook on his desk is the one thing he can still do something about."
             : "Class ends and the campus begins to empty. His backpack is still heavy, and there is time to choose what the rest of the day will look like.",
@@ -491,6 +499,7 @@
         },
         {
           title: "Return Subway", place: "return-subway", background: "Subway station on the way home",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (8).jpg",
           intro: () => "On the way back through the subway station, the turnstiles are busy again. His choices now can either keep the trip simple or make the evening harder.",
           speaker: "Narrator", line: "The train home is waiting.",
           choices: [
@@ -501,6 +510,7 @@
         },
         {
           title: "Home", place: "home", background: "Student's apartment",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (9).jpg",
           intro: state => state.missedClass
             ? "Night settles over the apartment. He stayed home today, and the choices he makes tonight will shape how he faces tomorrow."
             : "He gets back to his apartment as the city lights come on. His body is tired, but the day has left him with one more decision.",
@@ -513,6 +523,7 @@
         },
         {
           title: "Next Morning", place: "morning", background: "Bedroom at sunrise",
+          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (10).jpg",
           intro: state => state.prepared
             ? "Morning comes. His bag is ready by the door and the alarm rings. He has a chance to build on yesterday's effort."
             : "Morning comes sooner than it should. His alarm rings in the bedroom, and another school day is waiting outside.",
@@ -547,7 +558,7 @@
       const continueButton = document.getElementById("continue-button");
       const ending = document.getElementById("ending");
       const announcement = document.getElementById("announcement");
-      const backgroundPlaceholder = document.getElementById("background-placeholder");
+      const sceneArt = document.getElementById("scene-art");
 
       const valueOf = (value) => typeof value === "function" ? value(state) : value;
 
@@ -556,8 +567,9 @@
         endingShown = false;
         sceneCount.textContent = `Scene ${sceneIndex + 1} of ${scenes.length}`;
         stage.dataset.place = scene.place;
-        stage.setAttribute("aria-label", `${scene.background} scene illustration placeholder`);
-        backgroundPlaceholder.textContent = `Background placeholder: ${scene.background}`;
+        stage.setAttribute("aria-label", `${scene.background} scene illustration`);
+        sceneArt.src = scene.image;
+        sceneArt.alt = `${scene.background} scene illustration`;
         sceneTitle.textContent = `Scene ${sceneIndex + 1} - ${scene.title}`;
         narration.textContent = valueOf(scene.intro);
         speaker.textContent = scene.speaker || "Narrator";
