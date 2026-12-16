@@ -66,6 +66,15 @@
       isolation: isolate;
     }
 
+    .scene-image {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .stage::before,
     .stage::after {
       position: absolute;
@@ -94,7 +103,7 @@
     .stage-wash {
       position: absolute;
       inset: 0;
-      z-index: -1;
+      z-index: 1;
       background: radial-gradient(ellipse at 50% 20%, rgb(255 237 190 / 13%), transparent 58%);
       animation: light-shift 7s ease-in-out infinite alternate;
     }
@@ -357,18 +366,10 @@
     </header>
 
     <section id="stage" class="stage" data-place="bedroom" aria-label="Animated scene illustration">
+      <img id="scene-image" class="scene-image"
+        src="Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i.jpg"
+        alt="Waking Up scene illustration">
       <div class="stage-wash" aria-hidden="true"></div>
-      <div class="window-shape" aria-hidden="true"></div>
-      <div class="placeholder-scene" aria-hidden="true">
-        <span id="background-placeholder" class="placeholder-label">Background placeholder: Bedroom</span>
-        <span>Temporary art</span>
-      </div>
-      <div class="character-placeholder" role="img" aria-label="Temporary student character placeholder">
-        <span class="character-head"></span>
-        <span class="character-body"></span>
-        <span class="character-leg left"></span>
-        <span class="character-leg right"></span>
-      </div>
     </section>
 
     <section class="dialogue-panel" aria-labelledby="scene-title">
@@ -392,6 +393,20 @@
 
   <script>
     (() => {
+      const sceneImages = [
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i.jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (1).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (2).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (3).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (4).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (5).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (6).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (7).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (8).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (9).jpg",
+        "Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (10).jpg"
+      ];
+
       const scenes = [
         {
           title: "Waking Up", place: "bedroom", background: "Bedroom",
@@ -547,7 +562,7 @@
       const continueButton = document.getElementById("continue-button");
       const ending = document.getElementById("ending");
       const announcement = document.getElementById("announcement");
-      const backgroundPlaceholder = document.getElementById("background-placeholder");
+      const sceneImage = document.getElementById("scene-image");
 
       const valueOf = (value) => typeof value === "function" ? value(state) : value;
 
@@ -556,8 +571,9 @@
         endingShown = false;
         sceneCount.textContent = `Scene ${sceneIndex + 1} of ${scenes.length}`;
         stage.dataset.place = scene.place;
-        stage.setAttribute("aria-label", `${scene.background} scene illustration placeholder`);
-        backgroundPlaceholder.textContent = `Background placeholder: ${scene.background}`;
+        sceneImage.src = sceneImages[sceneIndex];
+        sceneImage.alt = `${scene.background} scene illustration`;
+        stage.setAttribute("aria-label", `${scene.background} scene illustration`);
         sceneTitle.textContent = `Scene ${sceneIndex + 1} - ${scene.title}`;
         narration.textContent = valueOf(scene.intro);
         speaker.textContent = scene.speaker || "Narrator";
