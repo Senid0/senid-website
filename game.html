@@ -395,7 +395,9 @@
       const scenes = [
         {
           title: "Waking Up", place: "bedroom", background: "Bedroom",
-          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i.jpg",
+          image: state => state.homeIntent
+            ? "./oversleep_with_head_to_pillow_sleeping.jpg"
+            : "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i.jpg",
           intro: state => state.homeIntent
             ? "The alarm rings again. He remembers deciding to stay in bed, but the morning is still his to shape. His phone says 7:10 a.m.; Hunter College is waiting across the city."
             : "A phone alarm buzzes on the nightstand. Sunlight slips through the blinds of his New York bedroom, and his first class at Hunter College is already on his mind.",
@@ -523,15 +525,17 @@
         },
         {
           title: "Next Morning", place: "morning", background: "Bedroom at sunrise",
-          image: "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (10).jpg",
+          image: state => state.oversleeping || state.missedClass
+            ? "./oversleep_with_head_to_pillow_sleeping.jpg"
+            : "./Create_a_2D_animated_cartoon_video_game_visual_novel_scene_i (10).jpg",
           intro: state => state.prepared
             ? "Morning comes. His bag is ready by the door and the alarm rings. He has a chance to build on yesterday's effort."
             : "Morning comes sooner than it should. His alarm rings in the bedroom, and another school day is waiting outside.",
           speaker: "Narrator", line: "The day begins again.",
           choices: [
-            { text: "Get out of bed", effect: s => { s.responsibility += 2; }, narration: "He gets up when the alarm rings. Whatever yesterday looked like, he is ready to make a better choice now.", speaker: "Student", line: "Up. Let's start again.", ending: "evaluate" },
-            { text: "Sleep 20 more minutes", effect: s => { s.avoidance += 1; s.delay += 1; }, narration: "He asks for twenty more minutes. The snooze ends, but the extra rest pushes the morning behind schedule again.", speaker: "Student", line: "I can still make it... probably.", ending: "evaluate" },
-            { text: "Turn off the alarm and continue sleeping", effect: s => { s.avoidance += 2; s.missedClass = true; }, narration: "He turns off the alarm and rolls over. The city wakes up without him, and the same routine waits for another day.", speaker: "Student", line: "I'll go tomorrow.", ending: "evaluate" }
+            { text: "Get out of bed", effect: s => { s.responsibility += 2; s.oversleeping = false; }, narration: "He gets up when the alarm rings. Whatever yesterday looked like, he is ready to make a better choice now.", speaker: "Student", line: "Up. Let's start again.", ending: "evaluate" },
+            { text: "Sleep 20 more minutes", effect: s => { s.avoidance += 1; s.delay += 1; s.oversleeping = true; }, narration: "He asks for twenty more minutes. The snooze ends, but the extra rest pushes the morning behind schedule again.", speaker: "Student", line: "I can still make it... probably.", ending: "evaluate" },
+            { text: "Turn off the alarm and continue sleeping", effect: s => { s.avoidance += 2; s.missedClass = true; s.oversleeping = true; }, narration: "He turns off the alarm and rolls over. The city wakes up without him, and the same routine waits for another day.", speaker: "Student", line: "I'll go tomorrow.", ending: "evaluate" }
           ]
         }
       ];
@@ -539,7 +543,7 @@
       const freshState = () => ({
         responsibility: 0, avoidance: 0, trouble: 0, caught: 0,
         delay: 0, missedClass: false, late: false, homeIntent: false,
-        studied: false, examCompleted: false, prepared: false
+        studied: false, examCompleted: false, prepared: false, oversleeping: false
       });
 
       let state = freshState();
@@ -568,7 +572,7 @@
         sceneCount.textContent = `Scene ${sceneIndex + 1} of ${scenes.length}`;
         stage.dataset.place = scene.place;
         stage.setAttribute("aria-label", `${scene.background} scene illustration`);
-        sceneArt.src = scene.image;
+        sceneArt.src = valueOf(scene.image);
         sceneArt.alt = `${scene.background} scene illustration`;
         sceneTitle.textContent = `Scene ${sceneIndex + 1} - ${scene.title}`;
         narration.textContent = valueOf(scene.intro);
@@ -596,6 +600,9 @@
       function choose(choice) {
         if (endingShown) return;
         if (choice.effect) choice.effect(state);
+        const scene = scenes[sceneIndex];
+        sceneArt.src = valueOf(scene.image);
+        sceneArt.alt = `${scene.background} scene illustration`;
         narration.textContent = valueOf(choice.narration);
         speaker.textContent = choice.speaker || "Narrator";
         dialogue.textContent = choice.line || "";
