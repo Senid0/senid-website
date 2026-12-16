@@ -403,9 +403,9 @@
             : "A phone alarm buzzes on the nightstand. Sunlight slips through the blinds of his New York bedroom, and his first class at Hunter College is already on his mind.",
           speaker: "Student", line: "" ,
           choices: [
-            { text: "Sleep 20 more minutes", effect: s => { s.delay += 1; s.avoidance += 1; s.homeIntent = true; }, narration: "Twenty minutes vanish in a blink. He wakes groggy, with less time to get across town.", speaker: "Student", line: "Five more minutes... okay, maybe twenty.", next: 1 },
-            { text: "Get out of bed", effect: s => { s.responsibility += 1; s.homeIntent = false; }, narration: "He sits up, stretches, and puts both feet on the floor before he can change his mind.", speaker: "Student", line: "Let's make this a decent day.", next: 1 },
-            { text: "Stay home", effect: s => { s.avoidance += 1; s.homeIntent = true; }, narration: "He silences the alarm and tells himself he can still decide after he wakes up properly.", speaker: "Student", line: "I just need a minute to think.", next: 1 }
+            { text: "Sleep 20 more minutes", image: "./oversleep_with_head_to_pillow_sleeping.jpg", effect: s => { s.delay += 1; s.avoidance += 1; s.homeIntent = true; }, narration: "Twenty minutes vanish in a blink. He wakes groggy, with less time to get across town.", speaker: "Student", line: "Five more minutes... okay, maybe twenty.", next: 1 },
+            { text: "Get out of bed", image: "./Get_out_of_bed_student_sitting_up_and_getting_ready_to_start.jpg", effect: s => { s.responsibility += 1; s.homeIntent = false; }, narration: "He sits up, stretches, and puts both feet on the floor before he can change his mind.", speaker: "Student", line: "Let's make this a decent day.", next: 1 },
+            { text: "Stay home", image: "./Decide_not_to_go_to_school_student_putting_down_his_backpack.jpg", effect: s => { s.avoidance += 1; s.homeIntent = true; }, narration: "He silences the alarm and tells himself he can still decide after he wakes up properly.", speaker: "Student", line: "I just need a minute to think.", next: 1 }
           ]
         },
         {
@@ -416,9 +416,9 @@
             : "He gets dressed and checks the time. Outside, buses roll by and the city is already moving.",
           speaker: "Narrator", line: "The clock keeps moving.",
           choices: [
-            { text: "Rush and leave quickly", effect: s => { s.responsibility += 1; s.delay += 1; s.homeIntent = false; }, narration: "He grabs his backpack, skips a proper breakfast, and hurries downstairs. He is going to class, but he will have to watch the clock.", speaker: "Student", line: "Keys, wallet, notebook. Go!", next: 2 },
-            { text: "Take his time getting ready", effect: s => { s.responsibility += 1; s.delay += 1; s.homeIntent = false; }, narration: "A shower and a quick breakfast help him feel more awake. The slower start makes the commute tighter, but he is heading to campus prepared.", speaker: "Student", line: "Better to leave ready than forget something important.", next: 2 },
-            { text: "Decide not to go to school", effect: s => { s.avoidance += 2; s.missedClass = true; s.homeIntent = false; }, narration: "He puts the backpack down. One missed day feels easy now, but class, the exam, and the trip to campus will all happen without him.", speaker: "Student", line: "I'll catch up later. I hope.", next: 7 }
+            { text: "Rush and leave quickly", image: "./Rush_and_leave_quickly_student_grabbing_a_backpack_and_hurry.jpg", effect: s => { s.responsibility += 1; s.delay += 1; s.homeIntent = false; }, narration: "He grabs his backpack, skips a proper breakfast, and hurries downstairs. He is going to class, but he will have to watch the clock.", speaker: "Student", line: "Keys, wallet, notebook. Go!", next: 2 },
+            { text: "Take his time getting ready", image: "./Take_time_getting_ready_student_eats_breakfast_before_leavin.jpg", effect: s => { s.responsibility += 1; s.delay += 1; s.homeIntent = false; }, narration: "A shower and a quick breakfast help him feel more awake. The slower start makes the commute tighter, but he is heading to campus prepared.", speaker: "Student", line: "Better to leave ready than forget something important.", next: 2 },
+            { text: "Decide not to go to school", image: "./Decide_not_to_go_to_school_student_putting_down_his_backpack.jpg", effect: s => { s.avoidance += 2; s.missedClass = true; s.homeIntent = false; }, narration: "He puts the backpack down. One missed day feels easy now, but class, the exam, and the trip to campus will all happen without him.", speaker: "Student", line: "I'll catch up later. I hope.", next: 7 }
           ]
         },
         {
@@ -427,9 +427,9 @@
           intro: () => "At the subway entrance, commuters tap their cards and funnel through the turnstiles. The station is crowded, and a train is due soon.",
           speaker: "Narrator", line: "The platform is just downstairs.",
           choices: [
-            { text: "Pay the subway fare", effect: s => { s.responsibility += 1; }, narration: "He taps his transit card, waits for the green light, and walks through. It costs a little, but the ride is straightforward.", speaker: "Student", line: "All set.", next: 3 },
-            { text: "Jump over the turnstile", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "A police officer steps in front of him before he reaches the platform. The fare evasion attempt ends with a warning and a long delay.", speaker: "Police officer", line: "Stop there. You need to pay to enter the system.", next: 3 },
-            { text: "Try to use the emergency exit", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The emergency door alarm sounds. An officer checks the exit and stops him before he can leave the fare area.", speaker: "Police officer", line: "That exit is for emergencies. Step back, please.", next: 3 }
+            { text: "Pay the subway fare", image: "./Pay_the_subway_fare_student_tapping_a_transit_card_at_a_turn.jpg", effect: s => { s.responsibility += 1; }, narration: "He taps his transit card, waits for the green light, and walks through. It costs a little, but the ride is straightforward.", speaker: "Student", line: "All set.", next: 3 },
+            { text: "Jump over the turnstile", image: "./Jump_the_turnstile_student_attempting_to_hop_over_it.jpg", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "A police officer steps in front of him before he reaches the platform. The fare evasion attempt ends with a warning and a long delay.", speaker: "Police officer", line: "Stop there. You need to pay to enter the system.", next: 3 },
+            { text: "Try to use the emergency exit", image: "./Try_the_emergency_exit_student_reaching_for_the_subway_emerg.jpg", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The emergency door alarm sounds. An officer checks the exit and stops him before he can leave the fare area.", speaker: "Police officer", line: "That exit is for emergencies. Step back, please.", next: 3 }
           ]
         },
         {
@@ -438,9 +438,9 @@
           intro: () => "The train rocks through the tunnel. A recorded voice calls out the stops while passengers keep to themselves.",
           speaker: "Narrator", line: "The ride is a few stops across Manhattan.",
           choices: [
-            { text: "Fall asleep and miss his stop", effect: s => { s.delay += 2; s.avoidance += 1; s.late = true; }, narration: "His eyes close for a moment. When he wakes, the train has passed his stop; he has to double back and will reach campus late.", speaker: "Student", line: "Wait, 68th Street? I missed it!", next: 4 },
-            { text: "Dance for money", effect: s => { s.responsibility += 1; s.delay += 1; }, narration: "He dances briefly between stops, making a few passengers smile and earning a couple of dollars. He stops before his station and keeps an eye on the doors.", speaker: "Student", line: "Thanks, everybody. Have a good one!", next: 4 },
-            { text: "Sit down and wait for his stop", effect: s => { s.responsibility += 1; }, narration: "He finds a seat, checks the route map, and gets off at the right station with time to walk to class.", speaker: "Student", line: "68th Street. This is me.", next: 4 }
+            { text: "Fall asleep and miss his stop", image: "./Fall_asleep_and_miss_the_train_stop_student_asleep_in_a_subw.jpg", effect: s => { s.delay += 2; s.avoidance += 1; s.late = true; }, narration: "His eyes close for a moment. When he wakes, the train has passed his stop; he has to double back and will reach campus late.", speaker: "Student", line: "Wait, 68th Street? I missed it!", next: 4 },
+            { text: "Dance for money", image: "./Dance_for_money_student_dancing_in_a_subway_car_while_passen.jpg", effect: s => { s.responsibility += 1; s.delay += 1; }, narration: "He dances briefly between stops, making a few passengers smile and earning a couple of dollars. He stops before his station and keeps an eye on the doors.", speaker: "Student", line: "Thanks, everybody. Have a good one!", next: 4 },
+            { text: "Sit down and wait for his stop", image: "./Sit_and_wait_for_his_stop_student_seated_on_the_train_checki.jpg", effect: s => { s.responsibility += 1; }, narration: "He finds a seat, checks the route map, and gets off at the right station with time to walk to class.", speaker: "Student", line: "68th Street. This is me.", next: 4 }
           ]
         },
         {
@@ -451,9 +451,9 @@
             : "Hunter College rises above the busy 68th Street neighborhood. He reaches campus as students cross Lexington Avenue and head inside.",
           speaker: "Narrator", line: "Class is only a short walk away.",
           choices: [
-            { text: "Go directly to class", effect: s => { s.responsibility += 1; }, narration: "He walks straight to the classroom building and checks the room number on his schedule.", speaker: "Student", line: "I can get coffee after class.", next: 5 },
-            { text: "Stop to buy coffee", effect: s => { s.delay += 1; }, narration: "The line at the cafe moves slowly. He gets his coffee, but class is about to begin.", speaker: "Student", line: "One coffee, please. And make it quick.", next: 5 },
-            { text: "Sit outside for a while", effect: s => { s.avoidance += 1; s.delay += 1; s.late = true; }, narration: "He watches the crowd pass from a campus bench. The quiet is nice, but the minutes slip by and he will be late.", speaker: "Student", line: "I'll head in after I finish this song.", next: 5 }
+            { text: "Go directly to class", image: "./Go_directly_to_class_student_walking_into_the_Hunter_College.jpg", effect: s => { s.responsibility += 1; }, narration: "He walks straight to the classroom building and checks the room number on his schedule.", speaker: "Student", line: "I can get coffee after class.", next: 5 },
+            { text: "Stop to buy coffee", image: "./Stop_to_buy_coffee_student_ordering_coffee_at_a_campus_caf.jpg", effect: s => { s.delay += 1; }, narration: "The line at the cafe moves slowly. He gets his coffee, but class is about to begin.", speaker: "Student", line: "One coffee, please. And make it quick.", next: 5 },
+            { text: "Sit outside for a while", image: "./Sit_outside_for_a_while_student_relaxing_on_a_campus_bench.jpg", effect: s => { s.avoidance += 1; s.delay += 1; s.late = true; }, narration: "He watches the crowd pass from a campus bench. The quiet is nice, but the minutes slip by and he will be late.", speaker: "Student", line: "I'll head in after I finish this song.", next: 5 }
           ]
         },
         {
@@ -464,9 +464,9 @@
             : "He enters a Hunter College classroom. The professor is teaching at the board while students follow along, take notes, and whisper over their laptops.",
           speaker: "Professor", line: "Let's connect today's reading to the examples on the board.",
           choices: [
-            { text: "Sit in the front", effect: s => { s.responsibility += 1; }, narration: "He takes a seat near the front, opens his notebook, and follows the lecture closely.", speaker: "Student", line: "I can see the board from here.", next: 6 },
+            { text: "Sit in the front", image: "./Sit_in_the_front_student_taking_notes_in_a_front-row_seat.jpg", effect: s => { s.responsibility += 1; }, narration: "He takes a seat near the front, opens his notebook, and follows the lecture closely.", speaker: "Student", line: "I can see the board from here.", next: 6 },
             { text: "Sit in the back", effect: s => { s.responsibility += 0; }, narration: "He finds an open seat in the back. He can still hear the lecture and writes down the main points.", speaker: "Student", line: "I'll make sure I stay focused.", next: 6 },
-            { text: "Arrive late", effect: s => { s.trouble += 1; s.late = true; }, narration: "He hurries in after the lecture has started and quietly takes the only open seat. The professor pauses, then returns to the lesson.", speaker: "Professor", line: "Please settle in quietly. We have a lot to cover.", next: 6 }
+            { text: "Arrive late", image: "./Arrive_late_student_slipping_into_class_after_the_lecture_ha.jpg", effect: s => { s.trouble += 1; s.late = true; }, narration: "He hurries in after the lecture has started and quietly takes the only open seat. The professor pauses, then returns to the lesson.", speaker: "Professor", line: "Please settle in quietly. We have a lot to cover.", next: 6 }
           ]
         },
         {
@@ -475,9 +475,9 @@
           intro: () => "The professor hands out the exam and reminds everyone to work independently. The room goes quiet except for turning pages and pencils moving.",
           speaker: "Professor", line: "You have the full class period. Do your own work, and take your time.",
           choices: [
-            { text: "Complete the exam honestly", effect: s => { s.responsibility += 2; s.examCompleted = true; }, narration: "He reads each question carefully and answers with what he studied. He turns in the exam knowing the work is his.", speaker: "Student", line: "I did what I could. That's enough for today.", next: 7 },
-            { text: "Attempt to cheat and get caught", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The professor notices him looking at another paper and stops the exam. He is asked to put everything away and speak with the professor afterward.", speaker: "Professor", line: "I saw that. Please stop and bring your paper to my desk.", next: 7 },
-            { text: "Fall asleep during the exam", effect: s => { s.avoidance += 2; s.examCompleted = false; }, narration: "Exhaustion catches up with him. The professor calls time before he has finished, and he hands in a mostly blank exam.", speaker: "Student", line: "I should have slept last night.", next: 7 }
+            { text: "Complete the exam honestly", image: "./Complete_the_exam_honestly_student_focused_on_writing_answer.jpg", effect: s => { s.responsibility += 2; s.examCompleted = true; }, narration: "He reads each question carefully and answers with what he studied. He turns in the exam knowing the work is his.", speaker: "Student", line: "I did what I could. That's enough for today.", next: 7 },
+            { text: "Attempt to cheat and get caught", image: "./Attempt_to_cheat_and_get_caught_professor_stopping_the_stude.jpg", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The professor notices him looking at another paper and stops the exam. He is asked to put everything away and speak with the professor afterward.", speaker: "Professor", line: "I saw that. Please stop and bring your paper to my desk.", next: 7 },
+            { text: "Fall asleep during the exam", image: "./Fall_asleep_during_the_exam_student_nodding_off_over_his_exa.jpg", effect: s => { s.avoidance += 2; s.examCompleted = false; }, narration: "Exhaustion catches up with him. The professor calls time before he has finished, and he hands in a mostly blank exam.", speaker: "Student", line: "I should have slept last night.", next: 7 }
           ]
         },
         {
@@ -488,13 +488,13 @@
             : "Class ends and the campus begins to empty. His backpack is still heavy, and there is time to choose what the rest of the day will look like.",
           speaker: "Narrator", line: "The day isn't over yet.",
           choices: [
-            { text: state => state.missedClass ? "Study at home with his notes" : "Go to the library and study", effect: s => { s.responsibility += 2; s.studied = true; }, narration: state => state.missedClass
+            { text: state => state.missedClass ? "Study at home with his notes" : "Go to the library and study", image: state => state.missedClass ? "./Study_for_school_at_home_student_reviewing_class_materials_a.jpg" : "./Study_after_class_student_reviewing_notes_in_the_library_or.jpg", effect: s => { s.responsibility += 2; s.studied = true; }, narration: state => state.missedClass
               ? "He opens the class notes and works through the material he missed. It does not replace being there, but it is a useful first step."
               : "He finds a quiet table in the library and reviews today's notes. The work is not exciting, but it makes tomorrow easier.", speaker: "Student", line: "I'll do a little now instead of worrying about it later.", next: s => s.missedClass ? 9 : 8 },
-            { text: state => state.missedClass ? "Stay home and avoid the work" : "Go straight home", effect: s => { s.avoidance += 1; }, narration: state => state.missedClass
+            { text: state => state.missedClass ? "Stay home and avoid the work" : "Go straight home", image: "./Go_home_and_avoid_the_work.jpg", effect: s => { s.avoidance += 1; }, narration: state => state.missedClass
               ? "He closes the notebook and lets the evening drift by. The missed lecture and unfinished exam hang over him."
               : "He heads home without opening his notes. The evening is his, though the schoolwork will still be there tomorrow.", speaker: "Student", line: "I'll deal with it another time.", next: s => s.missedClass ? 9 : 8 },
-            { text: "Spend time messing around", effect: s => { s.avoidance += 2; }, narration: state => state.missedClass
+            { text: "Spend time messing around", image: "./Spend_time_messing_around_student_playing_games.jpg", effect: s => { s.avoidance += 2; }, narration: state => state.missedClass
               ? "Videos and games take over the afternoon. By evening, he has not made it to class or caught up at home."
               : "He loses track of time with friends and on his phone. It is fun in the moment, but none of the schoolwork gets done.", speaker: "Student", line: "Just one more round.", next: s => s.missedClass ? 9 : 8 }
           ]
@@ -505,9 +505,9 @@
           intro: () => "On the way back through the subway station, the turnstiles are busy again. His choices now can either keep the trip simple or make the evening harder.",
           speaker: "Narrator", line: "The train home is waiting.",
           choices: [
-            { text: "Pay the subway fare", effect: s => { s.responsibility += 1; }, narration: "He taps his card and passes through the turnstile. The ride home is uneventful.", speaker: "Student", line: "Home, then dinner.", next: 9 },
-            { text: "Jump the turnstile and get caught", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "A police officer stops him at the turnstile. After a stern warning and delay, he pays the fare and continues home.", speaker: "Police officer", line: "You were already warned. Pay the fare and take the train normally.", next: 9 },
-            { text: "Try to use the emergency exit", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The exit alarm draws an officer over. He is stopped, told to use the proper entrance, and delayed on his way home.", speaker: "Police officer", line: "That door is for emergencies. Come back through the turnstile.", next: 9 }
+            { text: "Pay the subway fare", image: "./Pay_the_subway_fare_home_student_tapping_his_card_at_the_ret.jpg", effect: s => { s.responsibility += 1; }, narration: "He taps his card and passes through the turnstile. The ride home is uneventful.", speaker: "Student", line: "Home, then dinner.", next: 9 },
+            { text: "Jump the turnstile and get caught", image: "./Jump_the_turnstile_home_student_being_stopped_by_an_officer.jpg", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "A police officer stops him at the turnstile. After a stern warning and delay, he pays the fare and continues home.", speaker: "Police officer", line: "You were already warned. Pay the fare and take the train normally.", next: 9 },
+            { text: "Try to use the emergency exit", image: "./Try_the_emergency_exit_home_student_being_stopped_by_the_sub.jpg", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The exit alarm draws an officer over. He is stopped, told to use the proper entrance, and delayed on his way home.", speaker: "Police officer", line: "That door is for emergencies. Come back through the turnstile.", next: 9 }
           ]
         },
         {
@@ -518,9 +518,9 @@
             : "He gets back to his apartment as the city lights come on. His body is tired, but the day has left him with one more decision.",
           speaker: "Narrator", line: "A new day is coming soon.",
           choices: [
-            { text: "Go straight to sleep", effect: s => { s.responsibility += 1; s.prepared = false; }, narration: "He sets his alarm and goes to bed early. A good night's rest will help, even if his bag is not ready.", speaker: "Student", line: "I'll get organized in the morning.", next: 10 },
-            { text: "Study for school", effect: s => { s.responsibility += 2; s.studied = true; s.prepared = true; }, narration: "He reviews class material and packs his notebook before bed. It takes effort, but tomorrow already feels more manageable.", speaker: "Student", line: "Future me will be glad I did this.", next: 10 },
-            { text: "Eat something and then decide what to do", effect: s => { s.responsibility += 1; s.prepared = true; }, narration: "A simple meal gives him a moment to reset. He packs his bag afterward and sets out what he needs for the morning.", speaker: "Student", line: "Food first. Then I'll get ready for tomorrow.", next: 10 }
+            { text: "Go straight to sleep", image: "./oversleep_with_head_to_pillow_sleeping.jpg", effect: s => { s.responsibility += 1; s.prepared = false; }, narration: "He sets his alarm and goes to bed early. A good night's rest will help, even if his bag is not ready.", speaker: "Student", line: "I'll get organized in the morning.", next: 10 },
+            { text: "Study for school", image: "./Study_for_school_at_home_student_reviewing_class_materials_a.jpg", effect: s => { s.responsibility += 2; s.studied = true; s.prepared = true; }, narration: "He reviews class material and packs his notebook before bed. It takes effort, but tomorrow already feels more manageable.", speaker: "Student", line: "Future me will be glad I did this.", next: 10 },
+            { text: "Eat something and then decide what to do", image: "./Eat_then_decide_what_to_do_student_having_a_simple_meal_at_h.jpg", effect: s => { s.responsibility += 1; s.prepared = true; }, narration: "A simple meal gives him a moment to reset. He packs his bag afterward and sets out what he needs for the morning.", speaker: "Student", line: "Food first. Then I'll get ready for tomorrow.", next: 10 }
           ]
         },
         {
@@ -533,9 +533,9 @@
             : "Morning comes sooner than it should. His alarm rings in the bedroom, and another school day is waiting outside.",
           speaker: "Narrator", line: "The day begins again.",
           choices: [
-            { text: "Get out of bed", effect: s => { s.responsibility += 2; s.oversleeping = false; }, narration: "He gets up when the alarm rings. Whatever yesterday looked like, he is ready to make a better choice now.", speaker: "Student", line: "Up. Let's start again.", ending: "evaluate" },
-            { text: "Sleep 20 more minutes", effect: s => { s.avoidance += 1; s.delay += 1; s.oversleeping = true; }, narration: "He asks for twenty more minutes. The snooze ends, but the extra rest pushes the morning behind schedule again.", speaker: "Student", line: "I can still make it... probably.", ending: "evaluate" },
-            { text: "Turn off the alarm and continue sleeping", effect: s => { s.avoidance += 2; s.missedClass = true; s.oversleeping = true; }, narration: "He turns off the alarm and rolls over. The city wakes up without him, and the same routine waits for another day.", speaker: "Student", line: "I'll go tomorrow.", ending: "evaluate" }
+            { text: "Get out of bed", image: "./Get_out_of_bed_the_next_morning_student_standing_up_as_morni.jpg", effect: s => { s.responsibility += 2; s.oversleeping = false; }, narration: "He gets up when the alarm rings. Whatever yesterday looked like, he is ready to make a better choice now.", speaker: "Student", line: "Up. Let's start again.", ending: "evaluate" },
+            { text: "Sleep 20 more minutes", image: "./oversleep_with_head_to_pillow_sleeping.jpg", effect: s => { s.avoidance += 1; s.delay += 1; s.oversleeping = true; }, narration: "He asks for twenty more minutes. The snooze ends, but the extra rest pushes the morning behind schedule again.", speaker: "Student", line: "I can still make it... probably.", ending: "evaluate" },
+            { text: "Turn off the alarm and continue sleeping", image: "./oversleep_with_head_to_pillow_sleeping.jpg", effect: s => { s.avoidance += 2; s.missedClass = true; s.oversleeping = true; }, narration: "He turns off the alarm and rolls over. The city wakes up without him, and the same routine waits for another day.", speaker: "Student", line: "I'll go tomorrow.", ending: "evaluate" }
           ]
         }
       ];
@@ -601,8 +601,9 @@
         if (endingShown) return;
         if (choice.effect) choice.effect(state);
         const scene = scenes[sceneIndex];
-        sceneArt.src = valueOf(scene.image);
-        sceneArt.alt = `${scene.background} scene illustration`;
+        const selectedImage = choice.image ? valueOf(choice.image) : valueOf(scene.image);
+        sceneArt.src = selectedImage;
+        sceneArt.alt = `${scene.background} choice illustration`;
         narration.textContent = valueOf(choice.narration);
         speaker.textContent = choice.speaker || "Narrator";
         dialogue.textContent = choice.line || "";
