@@ -480,13 +480,13 @@
           choices: [
             { text: state => state.missedClass ? "Study at home with his notes" : "Go to the library and study", effect: s => { s.responsibility += 2; s.studied = true; }, narration: state => state.missedClass
               ? "He opens the class notes and works through the material he missed. It does not replace being there, but it is a useful first step."
-              : "He finds a quiet table in the library and reviews today's notes. The work is not exciting, but it makes tomorrow easier.", speaker: "Student", line: "I'll do a little now instead of worrying about it later.", next: 8 },
+              : "He finds a quiet table in the library and reviews today's notes. The work is not exciting, but it makes tomorrow easier.", speaker: "Student", line: "I'll do a little now instead of worrying about it later.", next: s => s.missedClass ? 9 : 8 },
             { text: state => state.missedClass ? "Stay home and avoid the work" : "Go straight home", effect: s => { s.avoidance += 1; }, narration: state => state.missedClass
               ? "He closes the notebook and lets the evening drift by. The missed lecture and unfinished exam hang over him."
-              : "He heads home without opening his notes. The evening is his, though the schoolwork will still be there tomorrow.", speaker: "Student", line: "I'll deal with it another time.", next: 8 },
+              : "He heads home without opening his notes. The evening is his, though the schoolwork will still be there tomorrow.", speaker: "Student", line: "I'll deal with it another time.", next: s => s.missedClass ? 9 : 8 },
             { text: "Spend time messing around", effect: s => { s.avoidance += 2; }, narration: state => state.missedClass
               ? "Videos and games take over the afternoon. By evening, he has not made it to class or caught up at home."
-              : "He loses track of time with friends and on his phone. It is fun in the moment, but none of the schoolwork gets done.", speaker: "Student", line: "Just one more round.", next: 8 }
+              : "He loses track of time with friends and on his phone. It is fun in the moment, but none of the schoolwork gets done.", speaker: "Student", line: "Just one more round.", next: s => s.missedClass ? 9 : 8 }
           ]
         },
         {
@@ -562,6 +562,7 @@
         narration.textContent = valueOf(scene.intro);
         speaker.textContent = scene.speaker || "Narrator";
         dialogue.textContent = scene.line || "";
+        choiceArea.querySelector(".choice-prompt").textContent = "What will he do?";
         choices.replaceChildren();
         ending.replaceChildren();
         choiceArea.hidden = false;
@@ -595,7 +596,7 @@
         } else {
           continueButton.textContent = "Continue";
           continueButton.onclick = () => {
-            sceneIndex = choice.next;
+            sceneIndex = typeof choice.next === "function" ? choice.next(state) : choice.next;
             renderScene();
             window.scrollTo({ top: 0, behavior: "smooth" });
           };
