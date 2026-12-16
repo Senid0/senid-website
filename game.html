@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive visual novel about one college student's day in New York City.">
+  <title>Senid | A Day in the City</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f2e9;
+      --muted: #c4c0b5;
+      --gold: #e7c77f;
+      --panel: #15171c;
+      --line: #343841;
+      --shadow: 0 18px 48px rgb(0 0 0 / 35%);
+    }
+
+    body.story-page {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% -10%, #27313f 0, #111318 48rem, #090a0d 100%);
+      color: var(--ink);
+    }
+
+    .story-page main {
+      max-width: 1050px;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .game-title {
+      margin: 0;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .scene-count {
+      flex: 0 0 auto;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid #4d4a3f;
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid #3b3e46;
+      border-radius: 16px 16px 0 0;
+      background: linear-gradient(160deg, #313a49, #1b2029 58%, #13161c);
+      isolation: isolate;
+    }
+
+    .stage::before,
+    .stage::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+
+    .stage::before {
+      inset: 0;
+      opacity: 0.55;
+      background: linear-gradient(180deg, transparent 53%, rgb(0 0 0 / 42%)),
+        repeating-linear-gradient(90deg, transparent 0 120px, rgb(255 255 255 / 3%) 121px 123px);
+    }
+
+    .stage[data-place="bedroom"] { background: linear-gradient(145deg, #554a50, #302a36 55%, #1c1b25); }
+    .stage[data-place="preparation"] { background: linear-gradient(145deg, #66594a, #373039 56%, #1c1b22); }
+    .stage[data-place="turnstile"], .stage[data-place="return-subway"] { background: linear-gradient(150deg, #3b4751, #252b31 60%, #171a20); }
+    .stage[data-place="train"] { background: linear-gradient(145deg, #344850, #202c32 58%, #171b20); }
+    .stage[data-place="campus"] { background: linear-gradient(145deg, #52644d, #303f38 58%, #1c2523); }
+    .stage[data-place="classroom"], .stage[data-place="exam"] { background: linear-gradient(145deg, #514c43, #353238 58%, #1e1c21); }
+    .stage[data-place="evening"] { background: linear-gradient(145deg, #424359, #292735 58%, #181820); }
+    .stage[data-place="home"] { background: linear-gradient(145deg, #514453, #302735 58%, #1c1922); }
+    .stage[data-place="morning"] { background: linear-gradient(145deg, #8b7055, #524650 58%, #282531); }
+
+    .stage-wash {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(ellipse at 50% 20%, rgb(255 237 190 / 13%), transparent 58%);
+      animation: light-shift 7s ease-in-out infinite alternate;
+    }
+
+    .placeholder-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem clamp(1rem, 5vw, 4rem);
+      color: rgb(255 255 255 / 62%);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .placeholder-label {
+      align-self: flex-start;
+      padding: 0.45rem 0.65rem;
+      border: 1px dashed rgb(255 255 255 / 28%);
+      border-radius: 6px;
+      background: rgb(10 11 15 / 24%);
+    }
+
+    .window-shape {
+      position: absolute;
+      right: 12%;
+      top: 13%;
+      width: min(25vw, 190px);
+      height: 45%;
+      border: 7px solid rgb(20 22 28 / 48%);
+      background: linear-gradient(145deg, rgb(242 213 157 / 24%), rgb(120 160 185 / 11%));
+      box-shadow: inset 0 0 30px rgb(255 255 255 / 6%);
+    }
+
+    .character-placeholder {
+      position: relative;
+      z-index: 1;
+      width: 110px;
+      height: 230px;
+      margin-top: 40px;
+      animation: idle 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 12px 12px rgb(0 0 0 / 35%));
+    }
+
+    .character-head {
+      position: absolute;
+      top: 0;
+      left: 36px;
+      width: 42px;
+      height: 48px;
+      border: 2px solid rgb(255 255 255 / 30%);
+      border-radius: 48% 48% 44% 44%;
+      background: #d3a47e;
+    }
+
+    .character-body {
+      position: absolute;
+      top: 47px;
+      left: 21px;
+      width: 72px;
+      height: 105px;
+      border: 2px solid rgb(255 255 255 / 25%);
+      border-radius: 24px 24px 12px 12px;
+      background: linear-gradient(120deg, #46627a, #293d54);
+    }
+
+    .character-leg {
+      position: absolute;
+      top: 142px;
+      width: 29px;
+      height: 72px;
+      border: 2px solid rgb(255 255 255 / 20%);
+      border-radius: 8px 8px 12px 12px;
+      background: #252b38;
+    }
+
+    .character-leg.left { left: 24px; transform: rotate(3deg); }
+    .character-leg.right { right: 24px; transform: rotate(-3deg); }
+
+    .stage[data-place="classroom"] .character-placeholder,
+    .stage[data-place="exam"] .character-placeholder { transform: scale(0.82) translateY(28px); }
+
+    .stage[data-place="train"] .character-placeholder { animation: train-sway 1.8s ease-in-out infinite; }
+
+    .dialogue-panel {
+      position: relative;
+      margin-top: -1px;
+      padding: clamp(1.1rem, 3vw, 1.65rem);
+      border: 1px solid #343841;
+      border-radius: 0 0 16px 16px;
+      background: linear-gradient(140deg, #1c1f25, #13151a);
+      box-shadow: var(--shadow);
+    }
+
+    .scene-heading {
+      margin: 0 0 0.65rem;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+    }
+
+    .narration {
+      max-width: 75ch;
+      margin: 0;
+      color: #e5e2dc;
+      font-size: 1.04rem;
+      line-height: 1.65;
+    }
+
+    .speaker-line {
+      min-height: 1.3rem;
+      margin: 1rem 0 0.2rem;
+      color: #9dc2df;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .dialogue {
+      min-height: 1.6rem;
+      margin: 0;
+      color: #f5e6c6;
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .choice-area { margin-top: 1.4rem; }
+
+    .choice-prompt {
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .choice-button,
+    .continue-button,
+    .restart-button {
+      min-height: 52px;
+      padding: 0.8rem 1rem;
+      border: 1px solid #665d49;
+      border-radius: 9px;
+      background: #292a2b;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+    }
+
+    .choice-button:hover,
+    .choice-button:focus-visible,
+    .continue-button:hover,
+    .continue-button:focus-visible,
+    .restart-button:hover,
+    .restart-button:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: #38352e;
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .choice-button:disabled { cursor: default; opacity: 0.68; }
+    .choice-button:disabled:hover { transform: none; outline: 0; }
+
+    .choice-button .choice-number {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .continue-row { margin-top: 1rem; text-align: right; }
+
+    .continue-button,
+    .restart-button {
+      min-height: 46px;
+      background: var(--gold);
+      color: #161616;
+      text-align: center;
+    }
+
+    .continue-button:hover,
+    .continue-button:focus-visible,
+    .restart-button:hover,
+    .restart-button:focus-visible { background: #f2d999; }
+
+    .ending-card {
+      margin-top: 1.2rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid #655838;
+      border-left: 4px solid var(--gold);
+      border-radius: 9px;
+      background: #24231f;
+    }
+
+    .ending-card h3 {
+      margin: 0 0 0.4rem;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+    }
+
+    .ending-card p { margin: 0; color: #e5e2dc; line-height: 1.6; }
+    .restart-row { margin-top: 1rem; }
+
+    .back-link { margin-top: 1.2rem; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes train-sway { 0%, 100% { translate: 0 0; } 50% { translate: 5px 0; } }
+    @keyframes light-shift { from { opacity: 0.45; } to { opacity: 0.85; } }
+
+    @media (max-width: 680px) {
+      .story-page main { padding: 1.25rem 0.8rem 2rem; }
+      .stage { min-height: 245px; }
+      .character-placeholder { transform: scale(0.82); transform-origin: bottom center; }
+      .choices { grid-template-columns: 1fr; }
+      .choice-button { min-height: 48px; }
+      .game-header { align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="story-page">
+  <main>
+    <header class="game-header">
+      <h1 class="game-title">A Day in the City</h1>
+      <div id="scene-count" class="scene-count" aria-live="polite">Scene 1 of 11</div>
+    </header>
+
+    <section id="stage" class="stage" data-place="bedroom" aria-label="Animated scene illustration">
+      <div class="stage-wash" aria-hidden="true"></div>
+      <div class="window-shape" aria-hidden="true"></div>
+      <div class="placeholder-scene" aria-hidden="true">
+        <span id="background-placeholder" class="placeholder-label">Background placeholder: Bedroom</span>
+        <span>Temporary art</span>
+      </div>
+      <div class="character-placeholder" role="img" aria-label="Temporary student character placeholder">
+        <span class="character-head"></span>
+        <span class="character-body"></span>
+        <span class="character-leg left"></span>
+        <span class="character-leg right"></span>
+      </div>
+    </section>
+
+    <section class="dialogue-panel" aria-labelledby="scene-title">
+      <h2 id="scene-title" class="scene-heading">Scene 1 - Waking Up</h2>
+      <p id="narration" class="narration" aria-live="polite"></p>
+      <p id="speaker" class="speaker-line"></p>
+      <p id="dialogue" class="dialogue"></p>
+      <div id="choice-area" class="choice-area">
+        <p class="choice-prompt">What will he do?</p>
+        <div id="choices" class="choices"></div>
+      </div>
+      <div id="continue-row" class="continue-row" hidden>
+        <button id="continue-button" class="continue-button" type="button">Continue</button>
+      </div>
+      <div id="ending" aria-live="polite"></div>
+    </section>
+
+    <p id="announcement" class="sr-only" aria-live="polite"></p>
+    <a class="back-link" href="assignments.html">Back to assignments</a>
+  </main>
+
+  <script>
+    (() => {
+      const scenes = [
+        {
+          title: "Waking Up", place: "bedroom", background: "Bedroom",
+          intro: state => state.homeIntent
+            ? "The alarm rings again. He remembers deciding to stay in bed, but the morning is still his to shape. His phone says 7:10 a.m.; Hunter College is waiting across the city."
+            : "A phone alarm buzzes on the nightstand. Sunlight slips through the blinds of his New York bedroom, and his first class at Hunter College is already on his mind.",
+          speaker: "Student", line: "" ,
+          choices: [
+            { text: "Sleep 20 more minutes", effect: s => { s.delay += 1; s.avoidance += 1; s.homeIntent = true; }, narration: "Twenty minutes vanish in a blink. He wakes groggy, with less time to get across town.", speaker: "Student", line: "Five more minutes... okay, maybe twenty.", next: 1 },
+            { text: "Get out of bed", effect: s => { s.responsibility += 1; s.homeIntent = false; }, narration: "He sits up, stretches, and puts both feet on the floor before he can change his mind.", speaker: "Student", line: "Let's make this a decent day.", next: 1 },
+            { text: "Stay home", effect: s => { s.avoidance += 1; s.homeIntent = true; }, narration: "He silences the alarm and tells himself he can still decide after he wakes up properly.", speaker: "Student", line: "I just need a minute to think.", next: 1 }
+          ]
+        },
+        {
+          title: "Getting Ready", place: "preparation", background: "Bedroom and apartment", 
+          intro: state => state.homeIntent
+            ? "He is still in his room. His backpack is by the door, and he has one chance to turn the morning around."
+            : "He gets dressed and checks the time. Outside, buses roll by and the city is already moving.",
+          speaker: "Narrator", line: "The clock keeps moving.",
+          choices: [
+            { text: "Rush and leave quickly", effect: s => { s.responsibility += 1; s.delay += 1; s.homeIntent = false; }, narration: "He grabs his backpack, skips a proper breakfast, and hurries downstairs. He is going to class, but he will have to watch the clock.", speaker: "Student", line: "Keys, wallet, notebook. Go!", next: 2 },
+            { text: "Take his time getting ready", effect: s => { s.responsibility += 1; s.delay += 1; s.homeIntent = false; }, narration: "A shower and a quick breakfast help him feel more awake. The slower start makes the commute tighter, but he is heading to campus prepared.", speaker: "Student", line: "Better to leave ready than forget something important.", next: 2 },
+            { text: "Decide not to go to school", effect: s => { s.avoidance += 2; s.missedClass = true; s.homeIntent = false; }, narration: "He puts the backpack down. One missed day feels easy now, but class, the exam, and the trip to campus will all happen without him.", speaker: "Student", line: "I'll catch up later. I hope.", next: 7 }
+          ]
+        },
+        {
+          title: "Subway Turnstile", place: "turnstile", background: "68th Street subway entrance",
+          intro: () => "At the subway entrance, commuters tap their cards and funnel through the turnstiles. The station is crowded, and a train is due soon.",
+          speaker: "Narrator", line: "The platform is just downstairs.",
+          choices: [
+            { text: "Pay the subway fare", effect: s => { s.responsibility += 1; }, narration: "He taps his transit card, waits for the green light, and walks through. It costs a little, but the ride is straightforward.", speaker: "Student", line: "All set.", next: 3 },
+            { text: "Jump over the turnstile", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "A police officer steps in front of him before he reaches the platform. The fare evasion attempt ends with a warning and a long delay.", speaker: "Police officer", line: "Stop there. You need to pay to enter the system.", next: 3 },
+            { text: "Try to use the emergency exit", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The emergency door alarm sounds. An officer checks the exit and stops him before he can leave the fare area.", speaker: "Police officer", line: "That exit is for emergencies. Step back, please.", next: 3 }
+          ]
+        },
+        {
+          title: "Subway Train", place: "train", background: "Subway car",
+          intro: () => "The train rocks through the tunnel. A recorded voice calls out the stops while passengers keep to themselves.",
+          speaker: "Narrator", line: "The ride is a few stops across Manhattan.",
+          choices: [
+            { text: "Fall asleep and miss his stop", effect: s => { s.delay += 2; s.avoidance += 1; s.late = true; }, narration: "His eyes close for a moment. When he wakes, the train has passed his stop; he has to double back and will reach campus late.", speaker: "Student", line: "Wait, 68th Street? I missed it!", next: 4 },
+            { text: "Dance for money", effect: s => { s.responsibility += 1; s.delay += 1; }, narration: "He dances briefly between stops, making a few passengers smile and earning a couple of dollars. He stops before his station and keeps an eye on the doors.", speaker: "Student", line: "Thanks, everybody. Have a good one!", next: 4 },
+            { text: "Sit down and wait for his stop", effect: s => { s.responsibility += 1; }, narration: "He finds a seat, checks the route map, and gets off at the right station with time to walk to class.", speaker: "Student", line: "68th Street. This is me.", next: 4 }
+          ]
+        },
+        {
+          title: "Hunter College", place: "campus", background: "Hunter College near 68th Street",
+          intro: state => state.late
+            ? "He reaches Hunter College near the 68th Street campus after doubling back on the subway. Students are already heading into the building."
+            : "Hunter College rises above the busy 68th Street neighborhood. He reaches campus as students cross Lexington Avenue and head inside.",
+          speaker: "Narrator", line: "Class is only a short walk away.",
+          choices: [
+            { text: "Go directly to class", effect: s => { s.responsibility += 1; }, narration: "He walks straight to the classroom building and checks the room number on his schedule.", speaker: "Student", line: "I can get coffee after class.", next: 5 },
+            { text: "Stop to buy coffee", effect: s => { s.delay += 1; }, narration: "The line at the cafe moves slowly. He gets his coffee, but class is about to begin.", speaker: "Student", line: "One coffee, please. And make it quick.", next: 5 },
+            { text: "Sit outside for a while", effect: s => { s.avoidance += 1; s.delay += 1; s.late = true; }, narration: "He watches the crowd pass from a campus bench. The quiet is nice, but the minutes slip by and he will be late.", speaker: "Student", line: "I'll head in after I finish this song.", next: 5 }
+          ]
+        },
+        {
+          title: "Classroom", place: "classroom", background: "Hunter College classroom",
+          intro: state => state.late
+            ? "He slips into the classroom late. The professor is teaching at the board, and other students have already opened their notebooks."
+            : "He enters a Hunter College classroom. The professor is teaching at the board while students follow along, take notes, and whisper over their laptops.",
+          speaker: "Professor", line: "Let's connect today's reading to the examples on the board.",
+          choices: [
+            { text: "Sit in the front", effect: s => { s.responsibility += 1; }, narration: "He takes a seat near the front, opens his notebook, and follows the lecture closely.", speaker: "Student", line: "I can see the board from here.", next: 6 },
+            { text: "Sit in the back", effect: s => { s.responsibility += 0; }, narration: "He finds an open seat in the back. He can still hear the lecture and writes down the main points.", speaker: "Student", line: "I'll make sure I stay focused.", next: 6 },
+            { text: "Arrive late", effect: s => { s.trouble += 1; s.late = true; }, narration: "He hurries in after the lecture has started and quietly takes the only open seat. The professor pauses, then returns to the lesson.", speaker: "Professor", line: "Please settle in quietly. We have a lot to cover.", next: 6 }
+          ]
+        },
+        {
+          title: "Exam", place: "exam", background: "Classroom during an exam",
+          intro: () => "The professor hands out the exam and reminds everyone to work independently. The room goes quiet except for turning pages and pencils moving.",
+          speaker: "Professor", line: "You have the full class period. Do your own work, and take your time.",
+          choices: [
+            { text: "Complete the exam honestly", effect: s => { s.responsibility += 2; s.examCompleted = true; }, narration: "He reads each question carefully and answers with what he studied. He turns in the exam knowing the work is his.", speaker: "Student", line: "I did what I could. That's enough for today.", next: 7 },
+            { text: "Attempt to cheat and get caught", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The professor notices him looking at another paper and stops the exam. He is asked to put everything away and speak with the professor afterward.", speaker: "Professor", line: "I saw that. Please stop and bring your paper to my desk.", next: 7 },
+            { text: "Fall asleep during the exam", effect: s => { s.avoidance += 2; s.examCompleted = false; }, narration: "Exhaustion catches up with him. The professor calls time before he has finished, and he hands in a mostly blank exam.", speaker: "Student", line: "I should have slept last night.", next: 7 }
+          ]
+        },
+        {
+          title: "After Class", place: "evening", background: "Campus at the end of the day",
+          intro: state => state.missedClass
+            ? "The afternoon passes at home. No lecture or exam was attended, and the open notebook on his desk is the one thing he can still do something about."
+            : "Class ends and the campus begins to empty. His backpack is still heavy, and there is time to choose what the rest of the day will look like.",
+          speaker: "Narrator", line: "The day isn't over yet.",
+          choices: [
+            { text: state => state.missedClass ? "Study at home with his notes" : "Go to the library and study", effect: s => { s.responsibility += 2; s.studied = true; }, narration: state => state.missedClass
+              ? "He opens the class notes and works through the material he missed. It does not replace being there, but it is a useful first step."
+              : "He finds a quiet table in the library and reviews today's notes. The work is not exciting, but it makes tomorrow easier.", speaker: "Student", line: "I'll do a little now instead of worrying about it later.", next: 8 },
+            { text: state => state.missedClass ? "Stay home and avoid the work" : "Go straight home", effect: s => { s.avoidance += 1; }, narration: state => state.missedClass
+              ? "He closes the notebook and lets the evening drift by. The missed lecture and unfinished exam hang over him."
+              : "He heads home without opening his notes. The evening is his, though the schoolwork will still be there tomorrow.", speaker: "Student", line: "I'll deal with it another time.", next: 8 },
+            { text: "Spend time messing around", effect: s => { s.avoidance += 2; }, narration: state => state.missedClass
+              ? "Videos and games take over the afternoon. By evening, he has not made it to class or caught up at home."
+              : "He loses track of time with friends and on his phone. It is fun in the moment, but none of the schoolwork gets done.", speaker: "Student", line: "Just one more round.", next: 8 }
+          ]
+        },
+        {
+          title: "Return Subway", place: "return-subway", background: "Subway station on the way home",
+          intro: () => "On the way back through the subway station, the turnstiles are busy again. His choices now can either keep the trip simple or make the evening harder.",
+          speaker: "Narrator", line: "The train home is waiting.",
+          choices: [
+            { text: "Pay the subway fare", effect: s => { s.responsibility += 1; }, narration: "He taps his card and passes through the turnstile. The ride home is uneventful.", speaker: "Student", line: "Home, then dinner.", next: 9 },
+            { text: "Jump the turnstile and get caught", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "A police officer stops him at the turnstile. After a stern warning and delay, he pays the fare and continues home.", speaker: "Police officer", line: "You were already warned. Pay the fare and take the train normally.", next: 9 },
+            { text: "Try to use the emergency exit", effect: s => { s.trouble += 2; s.caught += 1; }, narration: "The exit alarm draws an officer over. He is stopped, told to use the proper entrance, and delayed on his way home.", speaker: "Police officer", line: "That door is for emergencies. Come back through the turnstile.", next: 9 }
+          ]
+        },
+        {
+          title: "Home", place: "home", background: "Student's apartment",
+          intro: state => state.missedClass
+            ? "Night settles over the apartment. He stayed home today, and the choices he makes tonight will shape how he faces tomorrow."
+            : "He gets back to his apartment as the city lights come on. His body is tired, but the day has left him with one more decision.",
+          speaker: "Narrator", line: "A new day is coming soon.",
+          choices: [
+            { text: "Go straight to sleep", effect: s => { s.responsibility += 1; s.prepared = false; }, narration: "He sets his alarm and goes to bed early. A good night's rest will help, even if his bag is not ready.", speaker: "Student", line: "I'll get organized in the morning.", next: 10 },
+            { text: "Study for school", effect: s => { s.responsibility += 2; s.studied = true; s.prepared = true; }, narration: "He reviews class material and packs his notebook before bed. It takes effort, but tomorrow already feels more manageable.", speaker: "Student", line: "Future me will be glad I did this.", next: 10 },
+            { text: "Eat something and then decide what to do", effect: s => { s.responsibility += 1; s.prepared = true; }, narration: "A simple meal gives him a moment to reset. He packs his bag afterward and sets out what he needs for the morning.", speaker: "Student", line: "Food first. Then I'll get ready for tomorrow.", next: 10 }
+          ]
+        },
+        {
+          title: "Next Morning", place: "morning", background: "Bedroom at sunrise",
+          intro: state => state.prepared
+            ? "Morning comes. His bag is ready by the door and the alarm rings. He has a chance to build on yesterday's effort."
+            : "Morning comes sooner than it should. His alarm rings in the bedroom, and another school day is waiting outside.",
+          speaker: "Narrator", line: "The day begins again.",
+          choices: [
+            { text: "Get out of bed", effect: s => { s.responsibility += 2; }, narration: "He gets up when the alarm rings. Whatever yesterday looked like, he is ready to make a better choice now.", speaker: "Student", line: "Up. Let's start again.", ending: "evaluate" },
+            { text: "Sleep 20 more minutes", effect: s => { s.avoidance += 1; s.delay += 1; }, narration: "He asks for twenty more minutes. The snooze ends, but the extra rest pushes the morning behind schedule again.", speaker: "Student", line: "I can still make it... probably.", ending: "evaluate" },
+            { text: "Turn off the alarm and continue sleeping", effect: s => { s.avoidance += 2; s.missedClass = true; }, narration: "He turns off the alarm and rolls over. The city wakes up without him, and the same routine waits for another day.", speaker: "Student", line: "I'll go tomorrow.", ending: "evaluate" }
+          ]
+        }
+      ];
+
+      const freshState = () => ({
+        responsibility: 0, avoidance: 0, trouble: 0, caught: 0,
+        delay: 0, missedClass: false, late: false, homeIntent: false,
+        studied: false, examCompleted: false, prepared: false
+      });
+
+      let state = freshState();
+      let sceneIndex = 0;
+      let endingShown = false;
+
+      const sceneCount = document.getElementById("scene-count");
+      const stage = document.getElementById("stage");
+      const sceneTitle = document.getElementById("scene-title");
+      const narration = document.getElementById("narration");
+      const speaker = document.getElementById("speaker");
+      const dialogue = document.getElementById("dialogue");
+      const choices = document.getElementById("choices");
+      const choiceArea = document.getElementById("choice-area");
+      const continueRow = document.getElementById("continue-row");
+      const continueButton = document.getElementById("continue-button");
+      const ending = document.getElementById("ending");
+      const announcement = document.getElementById("announcement");
+      const backgroundPlaceholder = document.getElementById("background-placeholder");
+
+      const valueOf = (value) => typeof value === "function" ? value(state) : value;
+
+      function renderScene() {
+        const scene = scenes[sceneIndex];
+        endingShown = false;
+        sceneCount.textContent = `Scene ${sceneIndex + 1} of ${scenes.length}`;
+        stage.dataset.place = scene.place;
+        stage.setAttribute("aria-label", `${scene.background} scene illustration placeholder`);
+        backgroundPlaceholder.textContent = `Background placeholder: ${scene.background}`;
+        sceneTitle.textContent = `Scene ${sceneIndex + 1} - ${scene.title}`;
+        narration.textContent = valueOf(scene.intro);
+        speaker.textContent = scene.speaker || "Narrator";
+        dialogue.textContent = scene.line || "";
+        choices.replaceChildren();
+        ending.replaceChildren();
+        choiceArea.hidden = false;
+        continueRow.hidden = true;
+        scene.choices.forEach((choice, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "choice-button";
+          button.innerHTML = `<span class="choice-number">Choice ${index + 1}</span>`;
+          const label = document.createElement("span");
+          label.textContent = valueOf(choice.text);
+          button.append(label);
+          button.addEventListener("click", () => choose(choice));
+          choices.append(button);
+        });
+        announcement.textContent = `Scene ${sceneIndex + 1}: ${scene.title}`;
+      }
+
+      function choose(choice) {
+        if (endingShown) return;
+        if (choice.effect) choice.effect(state);
+        narration.textContent = valueOf(choice.narration);
+        speaker.textContent = choice.speaker || "Narrator";
+        dialogue.textContent = choice.line || "";
+        choices.querySelectorAll("button").forEach(button => { button.disabled = true; });
+        choiceArea.querySelector(".choice-prompt").textContent = "Your choice has consequences.";
+        continueRow.hidden = false;
+        if (choice.ending === "evaluate") {
+          continueButton.textContent = "See the ending";
+          continueButton.onclick = showEnding;
+        } else {
+          continueButton.textContent = "Continue";
+          continueButton.onclick = () => {
+            sceneIndex = choice.next;
+            renderScene();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+        }
+      }
+
+      function showEnding() {
+        if (endingShown) return;
+        endingShown = true;
+        choiceArea.hidden = true;
+        continueRow.hidden = true;
+        sceneCount.textContent = `Scene 11 of ${scenes.length} - Ending`;
+        let title;
+        let copy;
+        if (state.caught >= 2 || state.trouble >= 3 || (state.missedClass && state.trouble >= 1)) {
+          title = "Day of Consequences";
+          copy = "Missed responsibilities and risky decisions have made the day harder than it needed to be. The professor's warning, the missed work, or both will need to be dealt with. Tomorrow will take more than good intentions to repair.";
+        } else if (!state.missedClass && state.examCompleted && state.studied && state.responsibility >= state.avoidance + 2) {
+          title = "Productive Day";
+          copy = "He showed up, completed his exam honestly, and made time to study and prepare for the next day. It was not a perfect day, but his steady choices gave him a solid routine to build on.";
+        } else if (state.avoidance >= state.responsibility || state.missedClass) {
+          title = "Never-Ending Cycle";
+          copy = "Sleeping in and putting things off brought short-term comfort, but the work kept waiting. Another morning arrives with the same alarm and the same promises to start tomorrow.";
+        } else {
+          title = "Productive Day";
+          copy = "He made enough responsible choices to get back on track, even with a few detours. He sets out what he needs for tomorrow and ends the day with a plan he can follow.";
+        }
+        const card = document.createElement("section");
+        card.className = "ending-card";
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+        const description = document.createElement("p");
+        description.textContent = copy;
+        card.append(heading, description);
+        ending.append(card);
+        const restartRow = document.createElement("div");
+        restartRow.className = "restart-row";
+        const restart = document.createElement("button");
+        restart.type = "button";
+        restart.className = "restart-button";
+        restart.textContent = "Restart Game";
+        restart.addEventListener("click", restartGame);
+        restartRow.append(restart);
+        ending.append(restartRow);
+        announcement.textContent = `Ending: ${title}. ${copy}`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function restartGame() {
+        state = freshState();
+        sceneIndex = 0;
+        renderScene();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      renderScene();
+    })();
+  </script>
+</body>
+</html>
